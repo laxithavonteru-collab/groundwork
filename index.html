@@ -218,6 +218,45 @@
     color: var(--ink);
     outline: none;
   }
+  .dates-btn {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1rem;
+    background: var(--surface); color: var(--ink); cursor: pointer;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.92rem; font-weight: 600;
+  }
+  .dates-btn svg { width: 17px; height: 17px; color: var(--ink-mute); }
+  .dates-btn:hover { border-color: var(--gold); }
+  .dates-btn.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
+  .dates-btn.on svg { color: var(--gold-ink); }
+  .dates-btn:focus-visible, .cal-day:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .cal {
+    width: min(370px, calc(100vw - 2rem)); padding: 1.4rem; border: none; border-radius: 18px;
+    background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px var(--shadow);
+  }
+  .cal::backdrop { background: rgba(10, 14, 26, 0.5); }
+  .cal-title { margin: 0; font-size: 1.25rem; font-weight: 800; }
+  .cal-sub { margin: 0.25rem 0 0.6rem; font-size: 0.92rem; color: var(--ink-soft); }
+  .cal-nav { display: flex; align-items: center; justify-content: space-between; }
+  .cal-nav .side-close:disabled { opacity: 0.25; cursor: default; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; min-height: 290px; align-content: start; }
+  .cal-dow { text-align: center; font-size: 0.75rem; font-weight: 600; color: var(--ink-mute); padding: 0.3rem 0; }
+  .cal-day {
+    height: 42px; border: none; border-radius: 10px; background: none; color: var(--ink); cursor: pointer;
+    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.95rem; font-weight: 600;
+  }
+  .cal-day:hover:not(:disabled) { background: var(--surface-2); }
+  .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .cal-day[aria-pressed="true"], .cal-day[aria-pressed="true"]:hover { background: var(--btn-ink); color: var(--btn-ink-text); }
+  .cal-day:disabled { color: var(--ink-mute); opacity: 0.4; cursor: default; font-weight: 500; }
+  .cal-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; }
+
+  .org-type-select {
+    appearance: none; height: 100%; cursor: pointer;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888fa6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 0.8rem center;
+    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.92rem; font-weight: 600;
+    padding: 0.7rem 2.2rem 0.7rem 2.6rem; color: var(--ink);
+  }
   .age-input::placeholder { color: var(--ink-mute); font-weight: 500; }
   .select-wrap svg.leading { position: absolute; left: 0.85rem; width: 16px; height: 16px; color: var(--ink-mute); pointer-events: none; }
 
@@ -862,6 +901,21 @@
     </button>
   </div>
 
+  <dialog class="cal" id="calDialog" aria-labelledby="calTitle">
+    <h2 class="cal-title" id="calTitle">When can you volunteer?</h2>
+    <p class="cal-sub">Pick one or more dates.</p>
+    <div class="cal-nav">
+      <button type="button" class="side-close" id="calPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <strong id="calMonth" aria-live="polite"></strong>
+      <button type="button" class="side-close" id="calNext" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-foot">
+      <button type="button" class="clear-link" id="calClear">Clear dates</button>
+      <button type="button" class="btn-search" id="calDone">Done</button>
+    </div>
+  </dialog>
+
   <dialog class="side-menu" id="sideMenu" aria-label="Menu">
     <div class="side-top">
       <span class="side-title">Menu</span>
@@ -942,6 +996,19 @@
         <svg class="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-3a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3"/><circle cx="12" cy="7" r="4"/></svg>
         <input id="ageInput" class="age-input" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="Your age" aria-label="Your age — shows only opportunities you're old enough for">
       </div>
+      <div class="select-wrap">
+        <svg class="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="9" height="18" rx="1"/><path d="M13 8h6v13h-6M7 7h1M7 11h1M7 15h1"/></svg>
+        <select id="orgTypeSelect" class="org-type-select" aria-label="Organization type">
+          <option value="">Any organization</option>
+          <option value="nonprofit">Nonprofit</option>
+          <option value="forprofit">For-profit</option>
+          <option value="government">Government</option>
+        </select>
+      </div>
+      <button class="dates-btn" id="datesBtn" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <span id="datesLabel">Pick dates</span>
+      </button>
     </div>
     <div class="understood" id="searchUnderstood" hidden></div>
     <p class="ai-status" id="aiStatus" hidden></p>
@@ -1478,7 +1545,47 @@
   var OPPS_BY_ID = OPPS.map(function (o, i) { if (o) o.id = i; return o; });
   OPPS = OPPS_BY_ID.filter(Boolean);
 
+  // Organization type. Everything listed is a nonprofit (or noncommercial project) unless it's
+  // named here as government-run, or its listing says orgType: "forprofit".
+  var GOV_ORGS = new Set([
+    "Anne Arundel County Animal Care & Control",
+    "Anne Arundel County Department of Aging & Disabilities",
+    "Anne Arundel County Department of Health",
+    "Anne Arundel County Public Library",
+    "Arlington Echo Outdoor Education Center (AACPS)",
+    "B&O Railroad Museum: Ellicott City Station",
+    "Banneker-Douglass-Tubman Museum",
+    "Carroll County Public Library – Eldersburg",
+    "Carroll County Public Library – Mount Airy",
+    "Downs Park (Anne Arundel County Recreation & Parks)",
+    "Gate House Museum of History (Town of Sykesville)",
+    "Howard County Animal Control & Adoption Center",
+    "Howard County Department of Fire and Rescue Services",
+    "Howard County Health Department",
+    "Howard County Library System",
+    "Howard County Library System – Project Literacy",
+    "Howard County Master Gardeners & Recreation and Parks",
+    "Howard County Office on Aging & Independence",
+    "Howard County Recreation & Parks",
+    "Library of Congress – By the People",
+    "Middle Patuxent Environmental Area (Howard County Recreation & Parks)",
+    "Montgomery County CERT (Montgomery County Fire and Rescue Service)",
+    "Patapsco Female Institute Historic Park (Howard County Recreation & Parks)",
+    "Patuxent Research Refuge – North Tract (U.S. Fish & Wildlife Service)",
+    "Piney Run Park Nature Center (Carroll County Recreation & Parks)",
+    "Robinson Nature Center (Howard County Recreation & Parks)",
+    "Smithsonian Transcription Center",
+    "Springfield Hospital Center (Maryland Department of Health)",
+    "St. Mary's County Department of Aging & Human Services",
+    "Town of Sykesville",
+    "Tri-County Animal Shelter",
+    "U.S. National Archives",
+    "University of Maryland Extension – Howard County 4-H",
+    "University of Maryland Extension – Howard County Master Gardeners"
+  ]);
+
   OPPS.forEach(function (o) {
+    o.orgType = o.orgType || (GOV_ORGS.has(o.org) ? "government" : "nonprofit");
     o.coords = o.zip ? (ZIP_COORDS[o.zip] || MD_CENTER) : null; // online-only: no place
     if (!o.address) o.address = o.city + ", MD " + o.zip;
     o.ageLabel = o.minAge == null ? "Check age requirement with organization" : o.minAge > 0 ? ("Ages " + o.minAge + "+") : "All ages welcome";
@@ -1538,6 +1645,8 @@
     selectedCats: new Set(),
     keyword: "",
     minAge: "",
+    orgType: "", // "" | "nonprofit" | "forprofit" | "government"
+    dates: new Set(), // "YYYY-MM-DD" days picked in the calendar
     radius: 25,
     search: null, // { zip, coords, approx }
     favorites: loadFavorites(),
@@ -1583,6 +1692,8 @@
   var radiusSelect = document.getElementById("radiusSelect");
   var keywordInput = document.getElementById("keywordInput");
   var ageInput = document.getElementById("ageInput");
+  var orgTypeSelect = document.getElementById("orgTypeSelect");
+  orgTypeSelect.addEventListener("change", function () { state.orgType = orgTypeSelect.value; render(); });
   var statusLine = document.getElementById("statusLine");
   var grid = document.getElementById("grid");
   var favStatusLine = document.getElementById("favStatusLine");
@@ -1713,6 +1824,56 @@
     state.minAge = ageInput.value !== "" && Number.isInteger(age) && age >= 1 && age <= 120 ? String(age) : "";
     render();
   });
+  // ---------------- dates picker ----------------
+  var calDialog = document.getElementById("calDialog");
+  var calGrid = document.getElementById("calGrid");
+  var datesBtn = document.getElementById("datesBtn");
+  var calView = null; // first day of the month on screen
+  function isoOf(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+  function renderCalendar() {
+    var now = new Date(), today = isoOf(now), y = calView.getFullYear(), mo = calView.getMonth();
+    document.getElementById("calMonth").textContent = calView.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    document.getElementById("calPrev").disabled = calView <= now;
+    document.getElementById("calNext").disabled = (y - now.getFullYear()) * 12 + mo - now.getMonth() >= 12;
+    calGrid.innerHTML = "";
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(function (n) {
+      var el = document.createElement("span"); el.className = "cal-dow"; el.textContent = n; calGrid.appendChild(el);
+    });
+    for (var n = 1, last = new Date(y, mo + 1, 0).getDate(); n <= last; n++) {
+      var date = new Date(y, mo, n), b = document.createElement("button");
+      b.type = "button"; b.className = "cal-day"; b.textContent = n; b.dataset.iso = isoOf(date);
+      b.setAttribute("aria-label", date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }));
+      b.setAttribute("aria-pressed", state.dates.has(b.dataset.iso) ? "true" : "false");
+      if (n === 1) b.style.gridColumnStart = date.getDay() + 1;
+      if (b.dataset.iso === today) b.classList.add("today");
+      b.disabled = b.dataset.iso < today;
+      calGrid.appendChild(b);
+    }
+  }
+  function shiftMonth(by) { calView = new Date(calView.getFullYear(), calView.getMonth() + by, 1); renderCalendar(); }
+  datesBtn.addEventListener("click", function () {
+    var first = Array.from(state.dates).sort()[0], d = first ? new Date(first + "T00:00") : new Date();
+    calView = new Date(d.getFullYear(), d.getMonth(), 1);
+    renderCalendar();
+    calDialog.showModal();
+  });
+  document.getElementById("calPrev").addEventListener("click", function () { shiftMonth(-1); });
+  document.getElementById("calNext").addEventListener("click", function () { shiftMonth(1); });
+  calGrid.addEventListener("click", function (e) {
+    var b = e.target.closest(".cal-day");
+    if (!b) return;
+    if (!state.dates.delete(b.dataset.iso)) state.dates.add(b.dataset.iso);
+    b.setAttribute("aria-pressed", state.dates.has(b.dataset.iso) ? "true" : "false");
+    render();
+  });
+  document.getElementById("calClear").addEventListener("click", function () { state.dates.clear(); renderCalendar(); render(); });
+  document.getElementById("calDone").addEventListener("click", function () { calDialog.close(); });
+  calDialog.addEventListener("click", function (e) {
+    var c = calDialog.getBoundingClientRect();
+    if (e.target === calDialog && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom)) calDialog.close();
+  });
+
   // ---------------- sidebar menu ----------------
   var sideMenu = document.getElementById("sideMenu");
   var sectionTitle = document.getElementById("sectionTitle");
@@ -2254,6 +2415,9 @@
     keywordInput.value = "";
     state.minAge = "";
     ageInput.value = "";
+    state.orgType = "";
+    orgTypeSelect.value = "";
+    state.dates.clear();
     render();
   }
 
@@ -2423,16 +2587,58 @@
     return CITY_CENTERS[c];
   }
 
+  // ---------------- dates filter ----------------
+  var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  var SEASONS = { spring: [2, 3, 4], summer: [5, 6, 7], fall: [8, 9, 10], "holiday season": [10, 11],
+    "tax season": [0, 1, 2, 3], "growing season": [3, 4, 5, 6, 7, 8, 9], "sailing season": [3, 4, 5, 6, 7, 8, 9] };
+
+  // Months a schedule is limited to, or null when it isn't limited.
+  function monthsIn(h) {
+    if (/year-round|mostly/.test(h)) return null;
+    var found = new Set(), m;
+    var name = "\\b(" + MONTHS.join("|") + ")(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\\b";
+    var range = new RegExp(name + "\\s*(?:–|-|to|through)\\s*(?:mid-)?" + name, "g");
+    while ((m = range.exec(h))) {
+      for (var i = MONTHS.indexOf(m[1]); ; i = (i + 1) % 12) { found.add(i); if (MONTHS[i] === m[2]) break; }
+    }
+    var single = new RegExp(name, "g");
+    while ((m = single.exec(h))) found.add(MONTHS.indexOf(m[1]));
+    Object.keys(SEASONS).forEach(function (k) { if (h.indexOf(k) > -1) SEASONS[k].forEach(function (x) { found.add(x); }); });
+    return found.size ? found : null;
+  }
+
+  // 2 = the listed schedule covers this date, 1 = flexible or not listed (worth asking), 0 = no.
+  function fitsDate(o, iso) {
+    var p = iso.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var s = scheduleOf(o), day = DAYS[(d.getDay() + 6) % 7];
+    if (s.months && !s.months.has(d.getMonth())) return 0;
+    if (s.nth.length) {
+      var week = Math.ceil(d.getDate() / 7);
+      var hit = s.nth.some(function (x) { return x.n === week && x.day === day && (x.month == null || x.month === d.getMonth()); });
+      return hit ? 2 : s.otherDays ? 1 : 0;
+    }
+    if (s.days.size) return s.days.has(day) ? 2 : s.otherDays ? 1 : 0;
+    return 1;
+  }
+  function shortDate(iso) {
+    var p = iso.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  }
+
   // What an opportunity's schedule text says: which days and times, and whether it's flexible.
   function scheduleOf(o) {
     if (o._sched) return o._sched;
-    var h = o.hours.toLowerCase();
+    // Training, orientation and sign-up times aren't volunteering times, so skip those parts.
+    var h = o.hours.toLowerCase().split(";").filter(function (part) {
+      return !/training|orientation|recruit|supervision/.test(part);
+    }).join(";");
     var days = new Set(), times = new Set();
-    var range = /\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s*(?:–|-|to|through)\s*(mon|tue|wed|thu|fri|sat|sun)/g, m;
+    var DAY = "(mon|tue|wed|thu|fri|sat|sun)(?:day|sday|nesday|rsday|urday|s|rs)?s?\\b"; // not "month"
+    var range = new RegExp("\\b" + DAY + "\\.?\\s*(?:–|-|to|through)\\s*" + DAY, "g"), m;
     while ((m = range.exec(h))) {
       for (var i = DAYS.indexOf(m[1]); ; i = (i + 1) % 7) { days.add(DAYS[i]); if (DAYS[i] === m[2]) break; }
     }
-    var single = /\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*/g;
+    var single = new RegExp("\\b" + DAY, "g");
     while ((m = single.exec(h))) days.add(m[1]);
     if (/weekday/.test(h)) ["mon", "tue", "wed", "thu", "fri"].forEach(function (d) { days.add(d); });
     if (/weekend/.test(h)) { days.add("sat"); days.add("sun"); }
@@ -2441,7 +2647,13 @@
     if (/afternoon|after school|\b(12|1|2|3|4)(:\d\d)?\s*pm\b/.test(h)) times.add("afternoon");
     if (/evening|night|\b([5-9]|1[01])(:\d\d)?\s*pm\b/.test(h)) times.add("evening");
     var flexible = /flexib|varies|vary|as much|choose|by arrangement|on-call|see website|call |email |contact|apply|sign up|throughout|year-round|event|scheduled/.test(h);
-    o._sched = { days: days, times: times, flexible: flexible, summer: /summer/.test(h + " " + o.desc.toLowerCase()) };
+    // "4th Tuesday", "1st and 3rd Wednesdays", "2nd Saturday of May"
+    var nth = [], nthRe = new RegExp("(\\d)(?:st|nd|rd|th)(?: and (\\d)(?:st|nd|rd|th))? " + DAY + "(?: of (" + MONTHS.join("|") + "))?", "g");
+    while ((m = nthRe.exec(h))) {
+      [m[1], m[2]].forEach(function (n) { if (n) nth.push({ n: Number(n), day: m[3], month: m[4] ? MONTHS.indexOf(m[4]) : null }); });
+    }
+    o._sched = { nth: nth, months: nth.length ? null : monthsIn(h), otherDays: /\bvar(y|ies)\b|event days|individual schedules|choose/.test(h),
+      days: days, times: times, flexible: flexible, summer: /summer/.test(h + " " + o.desc.toLowerCase()) };
     return o._sched;
   }
 
@@ -2559,9 +2771,10 @@
     renderProgress();
 
     // ---- Browse tab ----
-    var noFilters = !state.selectedCats.size && !state.keyword && state.minAge === "" && !state.search;
+    var noFilters = !state.selectedCats.size && !state.keyword && state.minAge === "" && !state.orgType && !state.dates.size && !state.search;
     var items = noFilters ? RANDOM_ORDER.map(function (id) { return OPPS_BY_ID[id]; }) : OPPS.slice();
     if (state.selectedCats.size) items = items.filter(function (o) { return state.selectedCats.has(o.cat); });
+    if (state.orgType) items = items.filter(function (o) { return o.orgType === state.orgType; });
 
     // Plain-English search: AI ranking when the student asked Claude about this exact text,
     // otherwise the built-in smart matcher. Either way `rank` orders the results.
@@ -2612,6 +2825,29 @@
 
     if (state.radius === "virtual") { items = items.filter(withinRadius); approxNote = ""; }
 
+    // Dates: listings that are open on a picked date come first, then the ones worth asking about.
+    var dateReasons = null, dateNote = "";
+    var picked = Array.from(state.dates).sort();
+    document.getElementById("datesLabel").textContent = !picked.length ? "Pick dates" : picked.length === 1 ? shortDate(picked[0]) : picked.length + " dates";
+    datesBtn.classList.toggle("on", picked.length > 0);
+    if (picked.length) {
+      dateReasons = {};
+      var sure = [], ask = [];
+      items.forEach(function (o) {
+        var hits = picked.filter(function (d) { return fitsDate(o, d) === 2; });
+        if (hits.length) {
+          sure.push(o);
+          dateReasons[o.id] = "Fits " + (hits.length <= 3 ? hits.map(shortDate).join("; ") : hits.length + " of your dates");
+        } else if (picked.some(function (d) { return fitsDate(o, d) === 1; })) {
+          ask.push(o);
+          dateReasons[o.id] = "Ask if your dates work";
+        }
+      });
+      items = sure.concat(ask);
+      dateNote = sure.length + (sure.length === 1 ? " is" : " are") + " usually open on your dates and shown first. The other " + ask.length +
+        " have flexible or unlisted schedules. Confirm with the organization before you go.";
+    }
+
     var statusText;
     if (state.radius === "virtual") {
       statusText = "<strong>" + items.length + "</strong> at-home " + (items.length === 1 ? "opportunity" : "opportunities") + (rank ? ", best matches first" : "");
@@ -2627,13 +2863,15 @@
     statusLine.innerHTML = statusText +
       (filtersActive ? ' <button class="clear-link" id="clearBtn" type="button">Clear all filters</button>' : "") +
       (approxNote ? '<div class="approx-note">' + approxNote + '</div>' : "") +
-      (widenedNote ? '<div class="approx-note">' + widenedNote + '</div>' : "");
+      (widenedNote ? '<div class="approx-note">' + widenedNote + '</div>' : "") +
+      (dateNote && items.length ? '<div class="approx-note">' + dateNote + '</div>' : "");
     var cb = document.getElementById("clearBtn");
     if (cb) cb.addEventListener("click", clearAllFilters);
 
-    renderItemsInto(grid, items, aiActive ? state.ai.reasons : null,
-      "No opportunities match yet",
-      "Try describing it differently, clearing a filter, or widening your search radius.");
+    renderItemsInto(grid, items, aiActive ? state.ai.reasons : dateReasons,
+      state.orgType === "forprofit" ? "No for-profit organizations right now" : "No opportunities match yet",
+      state.orgType === "forprofit" ? "Every opportunity on Groundwork is with a nonprofit or government organization."
+        : "Try describing it differently, clearing a filter, or widening your search radius.");
 
     // ---- Favorites tab ----
     if (state.tab === "favorites") {
