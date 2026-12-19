@@ -533,6 +533,12 @@
   .about-card p { margin: 0 0 1rem; font-size: 1.04rem; line-height: 1.7; color: var(--ink-soft); }
   .about-card .about-slogan { margin: 1.4rem 0 0; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
   @media (max-width: 640px) { .about-card { padding: 1.25rem 1.2rem; } }
+  .hero .disclaimer {
+    margin: 1.1rem 0 0; max-width: 46rem; padding: 0.85rem 1.1rem;
+    background: var(--gold-soft); border: 1px solid var(--gold-soft-border); border-radius: 12px;
+    font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft);
+  }
+  .disclaimer strong { color: var(--ink); }
   .insta-link {
     margin-top: 1.1rem;
     display: inline-flex; align-items: center; gap: 0.6rem;
@@ -556,6 +562,7 @@
     box-shadow: 0 6px 18px var(--card-shadow);
     max-width: 40rem;
   }
+  #aboutPanel .feedback-card { margin: 2rem 0 2.25rem; }
   .feedback-title { font-weight: 700; font-size: 1.2rem; margin: 0; }
   .feedback-sub { margin: 0.3rem 0 0.9rem; font-size: 0.9rem; color: var(--ink-mute); }
   .stars { display: flex; gap: 0.3rem; }
@@ -824,7 +831,8 @@
 
   <div class="hero">
     <h1>Find where your time is needed nearby.</h1>
-    <p>Browse 200 real volunteer opportunities across Maryland. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal.</p>
+    <p>Browse 216 real volunteer opportunities across Maryland and online. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal.</p>
+    <p class="disclaimer" id="disclaimer"><strong>Disclaimer:</strong> Groundwork was originally intended for Maryland's 3rd Congressional District (MD-03), but it does include some opportunities outside of this region.</p>
   </div>
 
   <h2 class="section-title" id="sectionTitle" tabindex="-1">Browse opportunities</h2>
@@ -839,6 +847,7 @@
       <div class="select-wrap">
         <svg class="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16H3.8a.8.8 0 0 1-.8-.8v-2.7a1 1 0 0 1 .7-1L6 11l2.4-3.2A2 2 0 0 1 10 7h4.3a2 2 0 0 1 1.5.7L18.5 11l1.8.4a1 1 0 0 1 .7 1v2.8a.8.8 0 0 1-.8.8H19"/><path d="M6 11h12.5"/><path d="M12 7v4"/><path d="M9 16h6"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg>
         <select id="radiusSelect" class="radius-select" aria-label="Search radius">
+          <option value="virtual">At home</option>
           <option value="5">Within 5 mi</option>
           <option value="10">Within 10 mi</option>
           <option value="25" selected>Within 25 mi</option>
@@ -1257,7 +1266,7 @@
     null, // removed (unverified): website shows a security-certificate warning
     { title: "Adult Literacy, Math & ESL Tutor", org: "Anne Arundel County Literacy Council", cat: "education", city: "Annapolis", zip: "21401", desc: "After 12 hours of training, volunteers are matched with an adult learner to tutor reading, math, GED prep or English at a library or other public place.", hours: "2 hours per week for at least 6 months", minAge: 18, url: "https://www.aaclc.org/" },
     { title: "SHIP Medicare Counselor", org: "Anne Arundel County Department of Aging & Disabilities", cat: "seniors", city: "Annapolis", zip: "21401", desc: "Trained volunteers help older adults understand Medicare, compare Part D drug plans and weigh Medigap and Medicare Advantage options.", hours: "Extensive training provided; flexible schedule", minAge: null, url: "https://www.aacounty.org/services-and-programs/special-volunteer-opportunities" },
-    { title: "Telephone Reassurance Caller", org: "Anne Arundel County Department of Aging & Disabilities", cat: "seniors", city: "Annapolis", zip: "21401", desc: "From home, volunteers make morning check-in calls to older adults who live alone to make sure they're safe; application, background check and training required.", hours: "One or more mornings a month, 8–10:30am, from home", minAge: null, url: "https://www.aacounty.org/services-and-programs/special-volunteer-opportunities" },
+    { title: "Telephone Reassurance Caller", virtual: true, org: "Anne Arundel County Department of Aging & Disabilities", cat: "seniors", city: "Annapolis", zip: "21401", desc: "From home, volunteers make morning check-in calls to older adults who live alone to make sure they're safe; application, background check and training required.", hours: "One or more mornings a month, 8–10:30am, from home", minAge: null, url: "https://www.aacounty.org/services-and-programs/special-volunteer-opportunities" },
     { title: "Senior Activity Center Volunteer", org: "Anne Arundel County Department of Aging & Disabilities", cat: "seniors", city: "Glen Burnie", zip: "21061", desc: "Volunteers help run programs, events and activities at the county's eight senior activity centers.", hours: "Varies by center", minAge: 18, url: "https://www.aacounty.org/services-and-programs/special-volunteer-opportunities" },
     { title: "Volunteer Tax Preparer (VITA)", org: "Anne Arundel County Department of Aging & Disabilities", cat: "community", city: "Annapolis", zip: "21401", desc: "IRS-trained volunteers prepare simple income tax returns for older adults for free.", hours: "Tax season; IRS training provided", minAge: null, url: "https://www.aacounty.org/services-and-programs/special-volunteer-opportunities" },
     { title: "Medical Reserve Corps Volunteer (MD Responds)", org: "Anne Arundel County Department of Health", cat: "disaster", city: "Annapolis", zip: "21401", desc: "Health professionals and community members help with mass medication dispensing, emergency shelters, drills and public health outreach in Anne Arundel County.", hours: "Annual exercises plus emergencies as needed", minAge: 18, url: "https://www.aahealth.org/node/518" },
@@ -1276,7 +1285,25 @@
     { title: "Hospice Volunteer (Annapolis)", org: "Luminis Health Gilchrist LifeCare Institute", cat: "health", city: "Annapolis", zip: "21401", desc: "Volunteers offer patient companionship and caregiver respite, pet therapy, veteran salutes, bereavement calls, admin help or sew memory bears; 10-hour online training and screening required.", hours: "2–3 hours per week", minAge: null, url: "https://gilchristcares.org/volunteer/become-a-volunteer/" },
     { title: "Hospice Volunteer (Glen Burnie)", org: "Luminis Health Gilchrist LifeCare Institute", cat: "health", city: "Glen Burnie", zip: "21061", desc: "Volunteers support hospice patients and families in northern Anne Arundel County through companionship, grief support and administrative help; 10-hour online training and screening required.", hours: "1–3 hours per week", minAge: null, url: "https://gilchristcares.org/volunteer/become-a-volunteer/" },
     { title: "Hospice Volunteer (Severn)", org: "Luminis Health Gilchrist LifeCare Institute", cat: "health", city: "Severn", zip: "21144", desc: "Volunteers visit and support hospice patients and their families in the Severn area, weekdays or weekends; driver's license and background check required.", hours: "2–3 hours per week", minAge: null, url: "https://gilchristcares.org/volunteer/become-a-volunteer/" },
-    { title: "Girls on the Run Volunteer Coach (Anne Arundel)", org: "Girls on the Run of the Greater Chesapeake", cat: "education", city: "Annapolis", zip: "21401", desc: "Trained coaches lead small groups of 3rd–8th grade girls through a research-based program that builds confidence and healthy habits.", hours: "10-week seasons in fall and spring", minAge: null, url: "https://www.gotrchesapeake.org/" }
+    { title: "Girls on the Run Volunteer Coach (Anne Arundel)", org: "Girls on the Run of the Greater Chesapeake", cat: "education", city: "Annapolis", zip: "21401", desc: "Trained coaches lead small groups of 3rd–8th grade girls through a research-based program that builds confidence and healthy habits.", hours: "10-week seasons in fall and spring", minAge: null, url: "https://www.gotrchesapeake.org/" },
+
+    // ---- Virtual opportunities (checked December 2026 on each program's own site). No place, so no ZIP. ----
+    { title: "Online STEM & College Prep Tutor", org: "UPchieve", cat: "education", virtual: true, city: "Online", zip: "", address: "At home", desc: "Help low-income middle and high school students over chat with homework and college essays, in subjects you pick from 30+. High schoolers can volunteer starting in 9th grade, training is free, and the site tracks your hours.", hours: "Flexible — log on whenever you have 30 minutes", minAge: null, url: "https://upchieve.org/volunteer" },
+    { title: "Online K–12 Tutor", org: "Learn To Be", cat: "education", virtual: true, city: "Online", zip: "", address: "At home", desc: "Tutor underserved students one-on-one online. Many tutors are in high school; you'll send a short video application, and tutors over 18 need a background check.", hours: "Weekly sessions you schedule with your student", minAge: 14, url: "https://www.learntobe.org/tutor" },
+    { title: "At-Home Transcription Volunteer", org: "Library of Congress – By the People", cat: "arts", virtual: true, city: "Online", zip: "", address: "At home", desc: "Transcribe and review historic letters, diaries and speeches so anyone can search and read them. No sign-up needed; the Library offers a log sheet and service letter for students, but doesn't verify hours.", hours: "Flexible — any time, as much as you like", minAge: null, url: "https://crowd.loc.gov/" },
+    { title: "Digital Volunteer Transcriber", org: "Smithsonian Transcription Center", cat: "arts", virtual: true, city: "Online", zip: "", address: "At home", desc: "Type up field notes, journals and other Smithsonian collections, from science to art history, working alone or with other volunteers online.", hours: "Flexible — no minimum commitment", minAge: null, url: "https://transcription.si.edu/" },
+    { title: "Citizen Archivist", org: "U.S. National Archives", cat: "arts", virtual: true, city: "Online", zip: "", address: "At home", desc: "Transcribe historical documents, tag old photographs and add comments in the National Archives Catalog to make records easier to find. Note: they don't track or sign off on hours.", hours: "Flexible — any time", minAge: null, url: "https://www.archives.gov/citizen-archivist" },
+    { title: "Audiobook Reader", org: "LibriVox", cat: "arts", virtual: true, city: "Online", zip: "", address: "At home", desc: "Record chapters of public-domain books that become free audiobooks for everyone. No experience or audition needed, just a computer and your voice.", hours: "Flexible — record on your own time", minAge: null, url: "https://librivox.org/pages/volunteer-for-librivox/" },
+    { title: "E-Book Proofreader", org: "Distributed Proofreaders", cat: "arts", virtual: true, city: "Online", zip: "", address: "At home", desc: "Compare scanned pages with their text, one page at a time, to turn old books into free e-books for Project Gutenberg. Note: they can't certify volunteer hours.", hours: "Flexible — a page a day is plenty", minAge: null, url: "https://www.pgdp.net/c/" },
+    { title: "Online Research Volunteer", org: "Zooniverse", cat: "environment", virtual: true, city: "Online", zip: "", address: "At home", desc: "Help real scientists by sorting wildlife photos, spotting galaxies, reading old records and more. You can download a certificate of your hours; under 16s need a parent or guardian to approve sign-up.", hours: "Flexible — any time, even a few minutes", minAge: 0, url: "https://www.zooniverse.org/get-involved/volunteer" },
+    { title: "Humanitarian Mapping Volunteer", org: "Missing Maps", cat: "disaster", virtual: true, city: "Online", zip: "", address: "At home", desc: "Trace roads and buildings from satellite images so aid groups can reach people in places at risk of disasters. Beginners can learn at an online mapathon.", hours: "Flexible — map any time or join a mapathon event", minAge: null, url: "https://www.missingmaps.org/" },
+    { title: "Letter Writer for Seniors", org: "Love For Our Elders", cat: "seniors", virtual: true, city: "Online", zip: "", address: "At home", desc: "Handwrite kind letters to older adults who could use some company. Students can ask for a signed volunteer hours form.", hours: "Flexible — new letter requests each month", minAge: null, url: "https://loveforourelders.org/letters" },
+    { title: "Senior Pen Pal Letter Writer", org: "Letters Against Isolation", cat: "seniors", virtual: true, city: "Online", zip: "", address: "At home", desc: "Sign up online, pick a care home, and mail friendly handwritten letters or cards to its residents. Note: they don't currently give service hours to students.", hours: "Flexible — write as many as you like", minAge: null, url: "https://www.lettersagainstisolation.com/" },
+    { title: "Card Maker for Hospitalized Kids", org: "Cards for Hospitalized Kids", cat: "health", virtual: true, city: "Online", zip: "", address: "At home", desc: "Make cheerful cards at home and mail them in to be given to kids in children's hospitals and Ronald McDonald Houses across the country.", hours: "Flexible — cards go out monthly and for holidays", minAge: null, url: "https://www.cardsforhospitalizedkids.com/make-cards" },
+    { title: "Thank-You Letter Writer for Service Members", org: "A Million Thanks", cat: "community", virtual: true, city: "Online", zip: "", address: "At home", desc: "Write letters of thanks to members of the U.S. military. Request their letter-writing guide first, since it has the current mailing address.", hours: "Flexible — write any time", minAge: null, url: "https://amillionthanks.org/guide/" },
+    { title: "Coloring Volunteer", org: "Color A Smile", cat: "seniors", virtual: true, city: "Online", zip: "", address: "At home", desc: "Color cheerful pictures at home and mail them in to brighten the day of senior citizens, troops overseas and anyone who needs a smile.", hours: "Flexible — color any time", minAge: 0, url: "https://colorasmile.org/volunteer/" },
+    { title: "Volunteer Crisis Counselor", org: "Crisis Text Line", cat: "health", virtual: true, city: "Online", zip: "", address: "At home", desc: "Support people in crisis by text message. You'll complete about 15 hours of free training and a background check, then commit to 200 hours of conversations.", hours: "Flexible shifts, open 24/7", minAge: 18, url: "https://www.crisistextline.org/become-a-volunteer/" },
+    { title: "Remote Crisis Counselor", org: "The Trevor Project", cat: "health", virtual: true, city: "Online", zip: "", address: "At home", desc: "Support LGBTQ+ young people in crisis online. Training is provided, and volunteers commit to at least one year after finishing it.", hours: "Regular shifts for at least one year", minAge: 18, url: "https://www.thetrevorproject.org/volunteer/" }
   ];
 
   // Approximate coordinates for the ZIP codes above (demo-grade, city-level accuracy).
@@ -1338,7 +1365,7 @@
   OPPS = OPPS_BY_ID.filter(Boolean);
 
   OPPS.forEach(function (o) {
-    o.coords = ZIP_COORDS[o.zip] || MD_CENTER;
+    o.coords = o.zip ? (ZIP_COORDS[o.zip] || MD_CENTER) : null; // online-only: no place
     if (!o.address) o.address = o.city + ", MD " + o.zip;
     o.ageLabel = o.minAge == null ? "Check age requirement with organization" : o.minAge > 0 ? ("Ages " + o.minAge + "+") : "All ages welcome";
   });
@@ -1463,8 +1490,9 @@
     zipInput.value = zipInput.value.replace(/[^0-9]/g, "").slice(0, 5);
   });
   radiusSelect.addEventListener("change", function () {
-    state.radius = Number(radiusSelect.value);
-    if (state.search) render();
+    state.radius = radiusSelect.value === "virtual" ? "virtual" : Number(radiusSelect.value);
+    zipError.classList.remove("show");
+    render();
   });
   keywordInput.addEventListener("input", function () {
     state.keyword = keywordInput.value.trim();
@@ -1520,7 +1548,7 @@
 
     var age = state.minAge !== "" ? Number(state.minAge) : null;
     var catalog = OPPS.map(function (o) {
-      return [o.id, o.title, o.org, CAT_BY_KEY[o.cat].label, o.city + " " + o.zip, o.hours,
+      return [o.id, o.title, o.org, CAT_BY_KEY[o.cat].label, (o.virtual ? "virtual, from home" : o.city + " " + o.zip), o.hours,
         o.minAge == null ? "min age not listed" : (o.minAge > 0 ? "min age " + o.minAge : "all ages"),
         o.desc.slice(0, 160)].join(" | ");
     }).join("\n");
@@ -1572,6 +1600,7 @@
   // ---------------- sidebar menu ----------------
   var sideMenu = document.getElementById("sideMenu");
   var sectionTitle = document.getElementById("sectionTitle");
+  var feedbackCard = document.getElementById("feedbackCard");
   var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, about: tabAbout };
   var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours" };
   document.getElementById("menuBtn").addEventListener("click", function () { sideMenu.showModal(); });
@@ -1597,10 +1626,13 @@
     current.setAttribute("aria-current", "page");
     sectionTitle.textContent = SECTION_TITLES[tab];
     sectionTitle.hidden = tab === "about"; // About Us has its own heading
+    document.getElementById("disclaimer").hidden = tab !== "browse"; // landing page only
     browsePanel.hidden = tab !== "browse";
     favoritesPanel.hidden = tab !== "favorites";
     progressPanel.hidden = tab !== "progress";
     aboutPanel.hidden = tab !== "about";
+    // One survey card, shared by every section: top of About Us, bottom of the others.
+    if (tab === "about") aboutPanel.prepend(feedbackCard); else aboutPanel.after(feedbackCard);
     render();
   }
 
@@ -2052,6 +2084,8 @@
 
   function doSearch() {
     var zip = zipInput.value.trim();
+    // Virtual opportunities don't need a ZIP code.
+    if (!zip && state.radius === "virtual") { zipError.classList.remove("show"); render(); return; }
     if (!/^[0-9]{5}$/.test(zip)) {
       zipError.classList.add("show");
       zipInput.focus();
@@ -2083,6 +2117,12 @@
     render();
   }
 
+  // Online-only listings aren't "near" anything: they only show under "Any distance", after
+  // everything with a real place, or under "At home".
+  var ONLINE_DIST = 99998;
+  function milesFrom(coords, o) { return o.coords ? haversineMiles(coords, o.coords) : ONLINE_DIST; }
+  function withinRadius(o) { return state.radius === "virtual" ? !!o.virtual : !state.search || o._dist <= state.radius; }
+
   function formatMiles(m) {
     if (m < 0.1) return "<0.1 mi";
     return m.toFixed(1) + " mi";
@@ -2090,7 +2130,7 @@
 
   function withDistances(items) {
     if (!state.search) return items;
-    items.forEach(function (o) { o._dist = haversineMiles(state.search.coords, o.coords); });
+    items.forEach(function (o) { o._dist = milesFrom(state.search.coords, o); });
     return items;
   }
 
@@ -2103,7 +2143,9 @@
     var mediaHtml = '<div class="card-media" style="background:' + cat.grad + '">' + ILLOS[o.cat];
     mediaHtml += '<button class="fav-btn" type="button" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' +
       (isFav ? "Remove from favorites" : "Add to favorites") + '">' + icon("heart") + '</button>';
-    if (state.search && typeof o._dist === "number") {
+    if (o.virtual) {
+      mediaHtml += '<span class="distance-badge"><span class="dot"></span>At home</span>';
+    } else if (state.search && typeof o._dist === "number") {
       mediaHtml += '<span class="distance-badge"><span class="dot"></span>' + formatMiles(o._dist) + '</span>';
     }
     mediaHtml += '</div>';
@@ -2150,26 +2192,21 @@
     if (!favItems.length) return { items: [], reasons: {} };
 
     var catCount = {};
-    var lat = 0, lng = 0;
+    var lat = 0, lng = 0, placed = 0;
     favItems.forEach(function (o) {
       catCount[o.cat] = (catCount[o.cat] || 0) + 1;
-      lat += o.coords[0]; lng += o.coords[1];
+      if (o.coords) { lat += o.coords[0]; lng += o.coords[1]; placed++; }
     });
-    var centroid = [lat / favItems.length, lng / favItems.length];
+    var centroid = placed ? [lat / placed, lng / placed] : null;
 
     var candidates = OPPS.filter(function (o) { return !state.favorites.has(o.id); });
-    if (state.search) {
-      candidates = candidates.filter(function (o) {
-        o._dist = haversineMiles(state.search.coords, o.coords);
-        return o._dist <= state.radius;
-      });
-    }
+    candidates = withDistances(candidates).filter(withinRadius);
     if (state.minAge !== "") {
       var maxAllowed = Number(state.minAge);
       candidates = candidates.filter(function (o) { return o.minAge <= maxAllowed; });
     }
     candidates.forEach(function (o) {
-      var dist = haversineMiles(centroid, o.coords);
+      var dist = centroid ? milesFrom(centroid, o) : ONLINE_DIST;
       var proximityScore = Math.max(0, 1 - dist / 150);
       o._recDist = dist;
       o._recScore = (catCount[o.cat] || 0) * 3 + proximityScore;
@@ -2181,7 +2218,7 @@
     top.forEach(function (o) {
       reasons[o.id] = catCount[o.cat]
         ? "Because you favorited " + (catCount[o.cat] > 1 ? catCount[o.cat] + " " : "") + CAT_BY_KEY[o.cat].label + " opportunit" + (catCount[o.cat] > 1 ? "ies" : "y")
-        : "Near opportunities you've favorited";
+        : o._recScore > 0 ? "Near opportunities you've favorited" : "Something different to try";
     });
     return { items: top, reasons: reasons };
   }
@@ -2232,7 +2269,7 @@
     thursday: "thu", thu: "thu", thur: "thu", thurs: "thu", friday: "fri", fri: "fri",
     saturday: "sat", sat: "sat", sunday: "sun", sun: "sun"
   };
-  var CITY_NAMES = Array.from(new Set(OPPS.map(function (o) { return o.city.toLowerCase(); })))
+  var CITY_NAMES = Array.from(new Set(OPPS.filter(function (o) { return o.zip; }).map(function (o) { return o.city.toLowerCase(); })))
     .sort(function (a, b) { return b.length - a.length; });
   var CITY_CENTERS = {};
   function cityCenter(c) {
@@ -2270,10 +2307,12 @@
 
   function parseQuery(raw) {
     var q = " " + raw.toLowerCase().replace(/[’‘]/g, "'") + " ";
-    var p = { age: null, cats: new Set(), days: new Set(), times: new Set(), cities: [], summer: false, terms: [] };
+    var p = { age: null, cats: new Set(), days: new Set(), times: new Set(), cities: [], summer: false, virtual: false, terms: [] };
 
     var ageMatch = q.match(/\b(?:i'?m|i am|im|age|aged)\s*(\d{1,2})\b/) || q.match(/\b(\d{1,2})\s*(?:years?|yrs?|y\/?o)\b/);
     if (ageMatch) { p.age = Number(ageMatch[1]); q = q.replace(ageMatch[0], " "); }
+
+    q = q.replace(/\b(virtual(ly)?|online|remote(ly)?|(from|at) home)\b/g, function () { p.virtual = true; return " "; });
 
     CITY_NAMES.forEach(function (c) {
       if (q.indexOf(" " + c + " ") > -1 || q.indexOf(" " + c + ",") > -1 || q.indexOf(" " + c + ".") > -1) {
@@ -2315,7 +2354,9 @@
   function scoreSmart(o, p, nearMiles) {
     var score = 1;
     if (p.cats.size) { if (!p.cats.has(o.cat)) return 0; score += 3; }
+    if (p.virtual) { if (!o.virtual) return 0; score += 3; }
     if (p.cities.length) {
+      if (!o.coords) return 0;
       // "near Columbia" = in Columbia, or within about 12 miles of it.
       if (p.cities.indexOf(o.city.toLowerCase()) > -1) score += 3;
       else {
@@ -2338,7 +2379,7 @@
       var hay = (o.title + " " + o.org + " " + o.desc + " " + o.city + " " + CAT_BY_KEY[o.cat].label + " " + o.hours).toLowerCase();
       var hits = 0;
       p.terms.forEach(function (t) { if (hay.indexOf(t) > -1) hits++; });
-      var constrained = p.cats.size || p.cities.length || p.days.size || p.times.size || p.summer;
+      var constrained = p.cats.size || p.cities.length || p.days.size || p.times.size || p.summer || p.virtual;
       if (!hits && !constrained) return 0;
       score += hits;
     }
@@ -2357,6 +2398,7 @@
     else d.forEach(function (x) { chips.push(DAY_NAMES[x]); });
     p.times.forEach(function (t) { chips.push(t.charAt(0).toUpperCase() + t.slice(1) + "s"); });
     if (p.summer) chips.push("Summer");
+    if (p.virtual) chips.push("At home");
     p.cities.forEach(function (c) { chips.push("Near " + c.replace(/\b\w/g, function (x) { return x.toUpperCase(); })); });
     if (p.age != null) chips.push("Age " + p.age);
     if (!chips.length) { searchUnderstood.hidden = true; return; }
@@ -2421,22 +2463,25 @@
 
     var approxNote = "";
     if (state.search) {
-      items = withDistances(items);
-      items = items.filter(function (o) { return o._dist <= state.radius; });
+      items = withDistances(items).filter(withinRadius);
       items.sort(function (a, b) { return rank ? (rank[b.id] - rank[a.id]) || (a._dist - b._dist) : a._dist - b._dist; });
       if (state.search.approx) {
         approxNote = "We don't have an exact location for " + state.search.zip + " yet — showing approximate distances from the nearest known area.";
       }
     }
 
+    if (state.radius === "virtual") { items = items.filter(withinRadius); approxNote = ""; }
+
     var statusText;
-    if (state.search) {
+    if (state.radius === "virtual") {
+      statusText = "<strong>" + items.length + "</strong> at-home " + (items.length === 1 ? "opportunity" : "opportunities") + (rank ? ", best matches first" : "");
+    } else if (state.search) {
       statusText = "<strong>" + items.length + "</strong> " + (items.length === 1 ? "opportunity" : "opportunities") +
         " near " + state.search.zip + (rank ? ", best matches first" : ", closest first");
     } else if (rank) {
       statusText = "<strong>" + items.length + "</strong> " + (items.length === 1 ? "opportunity matches" : "opportunities match") + " your search, best matches first";
     } else {
-      statusText = "<strong>" + items.length + "</strong> " + (items.length === 1 ? "opportunity" : "opportunities") + " listed across Maryland — enter a ZIP code to sort by distance";
+      statusText = "<strong>" + items.length + "</strong> " + (items.length === 1 ? "opportunity" : "opportunities") + " across Maryland and online — enter a ZIP code to sort by distance";
     }
     var filtersActive = !noFilters || state.radius !== 25;
     statusLine.innerHTML = statusText +
