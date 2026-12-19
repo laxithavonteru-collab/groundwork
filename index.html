@@ -376,7 +376,7 @@
   }
   .tab-btn[aria-current="page"] .tab-count { color: var(--gold-ink); background: var(--gold-soft); border-color: var(--gold-soft-border); }
 
-  #browsePanel, #favoritesPanel, #progressPanel, #calendarPanel, #faqPanel, #aboutPanel { margin-top: 1.5rem; }
+  #browsePanel, #favoritesPanel, #progressPanel, #calendarPanel, #faqPanel, #submitPanel, #aboutPanel { margin-top: 1.5rem; }
 
 
   /* ---------- Progress tracker ---------- */
@@ -613,6 +613,32 @@
     .plan-more { display: none; }
   }
 
+  /* ---------- submit an opportunity ---------- */
+  .submit-card { max-width: 46rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; box-shadow: 0 6px 18px var(--card-shadow); }
+  .submit-card > p { margin: 0 0 1.2rem; color: var(--ink-soft); line-height: 1.55; }
+  #submitForm { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  #submitForm[hidden], .submit-field[hidden] { display: none; }
+  #submitForm h3 { grid-column: 1 / -1; margin: 0.6rem 0 -0.3rem; font-size: 1.05rem; font-weight: 700; }
+  #submitForm h3:first-child { margin-top: 0; }
+  .submit-field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .submit-wide { grid-column: 1 / -1; }
+  .submit-field small { font-size: 0.8rem; font-weight: 500; color: var(--ink-mute); }
+  .submit-field input, .submit-field select, .submit-field textarea {
+    width: 100%; box-sizing: border-box; padding: 0.7rem 0.85rem; border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--surface); color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif; font-size: 1rem; font-weight: 500;
+  }
+  .submit-field textarea { resize: vertical; min-height: 6rem; }
+  .submit-field :is(input, select, textarea):focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .submit-field [aria-invalid="true"] { border-color: #b5482f; }
+  .submit-check { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; font-weight: 500; line-height: 1.45; cursor: pointer; }
+  .submit-check input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--gold); }
+  .submit-trap { position: absolute; left: -9999px; }
+  #submitForm .log-error { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; font-weight: 600; }
+  #submitForm .btn-search { grid-column: 1 / -1; justify-self: start; }
+  #submitDone h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+  #submitDone p { margin: 0 0 1.2rem; color: var(--ink-soft); line-height: 1.55; }
+  @media (max-width: 640px) { .submit-card { padding: 1.1rem; } #submitForm { grid-template-columns: minmax(0, 1fr); } }
+
   /* ---------- FAQs ---------- */
   .faq-group { max-width: 46rem; }
   .faq-group + .faq-group { margin-top: 2.2rem; }
@@ -655,7 +681,7 @@
   .about-card p { margin: 0 0 1rem; font-size: 1.04rem; line-height: 1.7; color: var(--ink-soft); }
   .about-card .about-slogan { margin: 1.4rem 0 0; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
   @media (max-width: 640px) { .about-card { padding: 1.25rem 1.2rem; } }
-  /* Goal reminder shown on every section except My hours, which has the full tracker. */
+  /* Goal reminder shown on every section except My hours (which has the full tracker) and Submit. */
   .goal-strip {
     display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.6rem 1rem;
     width: 100%; max-width: 46rem; margin: 1.1rem 0 0; padding: 0.85rem 1.1rem;
@@ -1156,6 +1182,7 @@
       <button class="tab-btn" id="tabFavorites" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.7 8.4 2.3 5 6 5c2 0 3.6 1.3 6 4 2.4-2.7 4-4 6-4 3.7 0 5.3 3.4 3.5 7-2.5 4.5-9.5 9-9.5 9Z"/></svg>My favorites <span class="tab-count" id="favCountBadge">0</span></button>
       <button class="tab-btn" id="tabProgress" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>My hours <span class="tab-count" id="hoursBadge">0 hrs</span></button>
       <button class="tab-btn" id="tabCalendar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>My calendar <span class="tab-count" id="planBadge">0</span></button>
+      <button class="tab-btn" id="tabSubmit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Submit an opportunity</button>
       <button class="tab-btn" id="tabFaq" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.8.4-1.3 1-1.3 1.9M12 17h.01"/></svg>FAQs</button>
       <button class="tab-btn" id="tabAbout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c.4-3.4 2.7-5.5 5.5-5.5s5.1 2.1 5.5 5.5M14.5 20c.3-2.7 2-4.5 4.2-4.5"/></svg>About Us</button>
     </nav>
@@ -1358,10 +1385,72 @@
           <div class="faq-answer"><p>Groundwork was originally intended for Maryland's 3rd Congressional District (MD-03), but it includes some opportunities outside of it. Enter your ZIP code to see the closest ones first.</p></div>
         </details>
         <details class="faq-item">
+          <summary>How do I add my organization's opportunity?</summary>
+          <div class="faq-answer"><p>Open <strong>Submit an opportunity</strong> in the menu and fill out the form. We check every submission before adding it.</p></div>
+        </details>
+        <details class="faq-item">
           <summary>I have another question. Who do I ask?</summary>
           <div class="faq-answer"><p>Message us on Instagram at <a href="https://www.instagram.com/groundwork.volunteering/" target="_blank" rel="noopener noreferrer">@groundwork.volunteering</a>. For questions about a specific opportunity, contact the organization.</p></div>
         </details>
     </section>
+  </div>
+
+  <div id="submitPanel" hidden>
+    <div class="submit-card">
+      <p id="submitIntro">Does your organization need volunteers? Tell us about it. We check every opportunity before adding it to Groundwork, so it won't show up right away.</p>
+      <form id="submitForm" novalidate>
+        <h3>Your organization</h3>
+        <label class="submit-field" id="subOrgWrap"><span>Organization name</span>
+          <input id="subOrg" type="text" maxlength="200" >
+        </label>
+        <label class="submit-field" id="subSiteWrap"><span>Organization website</span>
+          <input id="subSite" type="text" maxlength="200" inputmode="url" autocapitalize="off" placeholder="example.org">
+        </label>
+        <h3>The opportunity</h3>
+        <label class="submit-field" id="subTitleWrap"><span>Opportunity title</span>
+          <input id="subTitle" type="text" maxlength="200" placeholder="e.g. Food Pantry Helper">
+        </label>
+        <label class="submit-field" id="subCatWrap"><span>Type of volunteering</span>
+          <select id="subCat"><option value="">Choose one</option></select>
+        </label>
+        <label class="submit-field submit-wide" id="subDescWrap"><span>What will volunteers do?</span>
+          <textarea id="subDesc" rows="4" maxlength="1500"></textarea>
+        </label>
+        <label class="submit-check"><input type="checkbox" id="subOnline"> <span>Volunteers can do this online or from home</span></label>
+        <label class="submit-field" id="subCityWrap"><span>City</span>
+          <input id="subCity" type="text" maxlength="200" >
+        </label>
+        <label class="submit-field" id="subZipWrap"><span>ZIP code</span>
+          <input id="subZip" type="text" maxlength="5" inputmode="numeric">
+        </label>
+        <label class="submit-field" id="subWhenWrap"><span>Days and times</span>
+          <input id="subWhen" type="text" maxlength="200" placeholder="e.g. Saturdays, 9 AM to 12 PM">
+        </label>
+        <label class="submit-field" id="subAgeWrap"><span>Minimum age <small>(leave blank if there isn't one)</small></span>
+          <input id="subAge" type="number" inputmode="numeric" min="1" max="99" step="1">
+        </label>
+        <label class="submit-field submit-wide" id="subLinkWrap"><span>Sign-up link <small>(optional)</small></span>
+          <input id="subLink" type="text" maxlength="200" inputmode="url" autocapitalize="off">
+        </label>
+        <h3>Who can we contact?</h3>
+        <label class="submit-field" id="subNameWrap"><span>Your name</span>
+          <input id="subName" type="text" maxlength="200" autocomplete="name">
+        </label>
+        <label class="submit-field" id="subEmailWrap"><span>Your email</span>
+          <input id="subEmail" type="email" maxlength="200" autocomplete="email">
+        </label>
+        <label class="submit-check"><input type="checkbox" id="subOk"> <span>This is unpaid volunteering, and I'm allowed to share it for this organization.</span></label>
+        <label class="submit-trap" aria-hidden="true">Leave this empty <input id="subTrap" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="submit-wide feedback-sub">We only use your name and email to check the opportunity. They won't appear on Groundwork.</p>
+        <p class="log-error" id="subError" role="alert"></p>
+        <button class="btn-search" id="subSend" type="submit">Submit opportunity</button>
+      </form>
+      <div id="submitDone" hidden>
+        <h3 id="submitDoneTitle" tabindex="-1">Thanks for submitting! 💛</h3>
+        <p>We'll check it first, and we may email you with questions. If it's approved, we'll add it to Groundwork.</p>
+        <button class="btn-search" id="subAgain" type="button">Submit another</button>
+      </div>
+    </div>
   </div>
 
   <div id="aboutPanel" hidden>
@@ -1886,7 +1975,7 @@
     hoursGoal: loadGoal(),
     plans: loadPlans(),
     ai: null, // { query, order: [ids], reasons: {id: why} } from the last "Ask AI" for this exact query
-    tab: "browse" // "browse" | "favorites" | "progress" | "calendar" | "faq" | "about"
+    tab: "browse" // "browse" | "favorites" | "progress" | "calendar" | "submit" | "faq" | "about"
   };
 
   function clearAllFavorites() {
@@ -2163,8 +2252,8 @@
   var sideMenu = document.getElementById("sideMenu");
   var sectionTitle = document.getElementById("sectionTitle");
   var feedbackCard = document.getElementById("feedbackCard");
-  var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, calendar: tabCalendar, faq: tabFaq, about: tabAbout };
-  var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours", calendar: "My calendar", faq: "FAQs" };
+  var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, calendar: tabCalendar, submit: document.getElementById("tabSubmit"), faq: tabFaq, about: tabAbout };
+  var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours", calendar: "My calendar", submit: "Submit an opportunity", faq: "FAQs" };
   document.getElementById("menuBtn").addEventListener("click", function () { sideMenu.showModal(); });
   document.getElementById("menuClose").addEventListener("click", function () { sideMenu.close(); });
   // A click on the dimmed page lands on the dialog itself, outside its box.
@@ -2193,6 +2282,7 @@
     favoritesPanel.hidden = tab !== "favorites";
     progressPanel.hidden = tab !== "progress";
     calendarPanel.hidden = tab !== "calendar";
+    document.getElementById("submitPanel").hidden = tab !== "submit";
     faqPanel.hidden = tab !== "faq";
     aboutPanel.hidden = tab !== "about";
     // One survey card, shared by every section: top of About Us, bottom of the others.
@@ -2561,7 +2651,7 @@
     sectionTitle.focus();
   });
   function renderGoalStrip(total, goal) {
-    goalStrip.hidden = state.tab === "progress";
+    goalStrip.hidden = state.tab === "progress" || state.tab === "submit"; // organizers don't need it
     var left = goal ? Math.round(Math.max(0, goal - total) * 100) / 100 : 0;
     document.getElementById("goalStripText").innerHTML = !goal
       ? "<strong>Set a goal</strong> to see how close you are."
@@ -3498,9 +3588,93 @@
     }
   }
 
-  // A link ending in #hours, #faq or #about opens that section directly (#calendar too).
+  // ---------------- submit an opportunity ----------------
+  // Goes to the "Submit an Opportunity" Google Form. Nothing is listed until it has been checked
+  // and added to OPPS by hand. As with ratings, Google's reply can't be read (no-cors), so a
+  // request that leaves the browser counts as sent.
+  var SUBMIT_URL = "https://docs.google.com/forms/d/e/1FAIpQLScDgsV9H0xCwo26x5jc4uWHrp2Z3kKjasVSHZO06hccRcj7DQ/formResponse";
+  var submitForm = document.getElementById("submitForm");
+  var subError = document.getElementById("subError");
+  function sub(id) { return document.getElementById(id); }
+  CATS.forEach(function (c) {
+    var opt = document.createElement("option");
+    opt.value = opt.textContent = c.label;
+    sub("subCat").appendChild(opt);
+  });
+  // "example.org" becomes "https://example.org"; anything that isn't a web address becomes "".
+  function webAddress(text) {
+    if (!text || /\s/.test(text)) return "";
+    try {
+      var u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(text) ? text : "https://" + text);
+      return /^https?:$/.test(u.protocol) && /\.[a-z]{2,}$/i.test(u.hostname) ? u.href : "";
+    } catch (e) { return ""; }
+  }
+  sub("subOnline").addEventListener("change", function () {
+    sub("subCityWrap").hidden = sub("subZipWrap").hidden = sub("subOnline").checked;
+  });
+
+  submitForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    function val(id) { return sub(id).value.trim(); }
+    var online = sub("subOnline").checked, site = webAddress(val("subSite")), link = webAddress(val("subLink"));
+    var age = val("subAge"), ageBad = sub("subAge").validity.badInput || (age && !(Number.isInteger(+age) && +age >= 1 && +age <= 99));
+    var problem = [
+      [!val("subOrg"), "subOrg", "Enter your organization's name."],
+      [!site, "subSite", "Enter your organization's website, like example.org."],
+      [!val("subTitle"), "subTitle", "Give the opportunity a title."],
+      [!val("subCat"), "subCat", "Choose the type of volunteering."],
+      [!val("subDesc"), "subDesc", "Tell us what volunteers will do."],
+      [!online && !val("subCity"), "subCity", "Enter the city, or check the online box."],
+      [!online && !/^[0-9]{5}$/.test(val("subZip")), "subZip", "Enter a 5-digit ZIP code."],
+      [!val("subWhen"), "subWhen", "Enter the days and times."],
+      [ageBad, "subAge", "Enter the minimum age as a number from 1 to 99, or leave it blank."],
+      [val("subLink") && !link, "subLink", "That sign-up link doesn't look right. Check it or leave it blank."],
+      [!val("subName"), "subName", "Enter your name."],
+      [!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("subEmail")), "subEmail", "Enter your email address."],
+      [!sub("subOk").checked, "subOk", "Check the box to confirm this is unpaid and you can share it."]
+    ].filter(function (p) { return p[0]; })[0];
+    Array.prototype.forEach.call(submitForm.querySelectorAll("[aria-invalid]"), function (el) { el.removeAttribute("aria-invalid"); });
+    subError.textContent = problem ? problem[2] : "";
+    subError.classList.toggle("show", !!problem);
+    if (problem) { sub(problem[1]).setAttribute("aria-invalid", "true"); sub(problem[1]).focus(); return; }
+    if (val("subTrap")) { showSubmitted(true); return; } // only bots fill the hidden box
+
+    var body = new URLSearchParams();
+    body.append("entry.1242100085", val("subOrg"));
+    body.append("entry.296668097", site);
+    body.append("entry.104931209", val("subTitle"));
+    body.append("entry.108455722", val("subDesc") + "\n\nType: " + val("subCat"));
+    body.append("entry.748611994", online ? "Online" : val("subCity") + " " + val("subZip"));
+    body.append("entry.1037635021", val("subWhen"));
+    body.append("entry.1646779413", age || "None");
+    if (link) body.append("entry.1055218244", link);
+    body.append("entry.1801904504", val("subName"));
+    body.append("entry.520532438", val("subEmail"));
+    sub("subSend").disabled = true;
+    fetch(SUBMIT_URL, { method: "POST", mode: "no-cors", body: body }).then(function () { showSubmitted(true); }, function () {
+      subError.textContent = "Couldn't send that. Check your connection and try again.";
+      subError.classList.add("show");
+      sub("subSend").disabled = false;
+    });
+  });
+  function showSubmitted(done) {
+    submitForm.hidden = sub("submitIntro").hidden = done;
+    sub("submitDone").hidden = !done;
+    sub("subSend").disabled = false;
+    if (done) sub("submitDoneTitle").focus();
+  }
+  // Keeps the organization and contact details, since the next one is likely from the same place.
+  sub("subAgain").addEventListener("click", function () {
+    ["subTitle", "subCat", "subDesc", "subWhen", "subAge", "subLink"].forEach(function (id) { sub(id).value = ""; });
+    sub("subOk").checked = false;
+    showSubmitted(false);
+    sub("subTitle").focus();
+  });
+
+  // A link ending in #hours, #faq or #about opens that section directly (#calendar and #submit too).
   if (location.hash === "#hours") setTab("progress");
   else if (location.hash === "#calendar") setTab("calendar");
+  else if (location.hash === "#submit") setTab("submit");
   else if (location.hash === "#faq") setTab("faq");
   else if (location.hash === "#about") setTab("about");
   else render();
