@@ -329,6 +329,18 @@
     display: flex; align-items: flex-end; justify-content: space-between;
     gap: 1rem; flex-wrap: wrap;
   }
+  .goal-title { margin: 0; font-weight: 700; font-size: 1.35rem; }
+  .goal-sub { margin: 0.35rem 0 1.1rem; font-size: 0.95rem; color: var(--ink-soft); }
+  .goal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+  .goal-field { display: flex; align-items: center; gap: 0.55rem; font-weight: 600; color: var(--ink-soft); }
+  .goal-field input {
+    width: 7.5rem;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--surface); color: var(--ink);
+    font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.15rem; font-weight: 700;
+    padding: 0.6rem 0.85rem;
+  }
+  .progress-kicker .clear-link { margin-left: 0.5rem; text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
   .progress-kicker {
     font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
     color: var(--ink-mute); margin: 0 0 0.35rem;
@@ -758,13 +770,13 @@
 
   <div class="hero">
     <h1>Find where your time is needed nearby.</h1>
-    <p>Browse 200 real volunteer opportunities across Maryland. Search by ZIP&nbsp;code, interest or schedule, then track your service hours toward graduation.</p>
+    <p>Browse 200 real volunteer opportunities across Maryland. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal.</p>
   </div>
 
   <div class="tabs" role="tablist">
     <button class="tab-btn" id="tabBrowse" role="tab" type="button" aria-selected="true">Browse opportunities</button>
     <button class="tab-btn" id="tabFavorites" role="tab" type="button" aria-selected="false">My favorites <span class="tab-count" id="favCountBadge">0</span></button>
-    <button class="tab-btn" id="tabProgress" role="tab" type="button" aria-selected="false">My hours <span class="tab-count" id="hoursBadge">0 / 75</span></button>
+    <button class="tab-btn" id="tabProgress" role="tab" type="button" aria-selected="false">My hours <span class="tab-count" id="hoursBadge">0 hrs</span></button>
     <button class="tab-btn" id="tabAbout" role="tab" type="button" aria-selected="false">About Us</button>
   </div>
 
@@ -838,15 +850,26 @@
   </div>
 
   <div id="progressPanel" hidden>
-    <div class="progress-card">
+    <form class="progress-card" id="goalForm" novalidate hidden>
+      <h2 class="goal-title" id="goalTitle">Set your volunteering goal</h2>
+      <p class="goal-sub">How many hours do you want to volunteer? You can change this any time.</p>
+      <div class="goal-row">
+        <label class="goal-field" for="goalInput"><input id="goalInput" type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="0" aria-describedby="goalError"> hours</label>
+        <button class="btn-search" type="submit">Save goal</button>
+        <button class="clear-link" id="goalCancel" type="button" hidden>Cancel</button>
+      </div>
+      <p class="log-error" id="goalError">Enter a goal between 1 and 10,000 hours.</p>
+    </form>
+
+    <div class="progress-card" id="hoursCard" hidden>
       <div class="progress-top">
         <div>
-          <p class="progress-kicker">Graduation service hours</p>
-          <p class="progress-hours" id="hoursTotal">0 <span>/ 75 hours</span></p>
+          <p class="progress-kicker">My volunteering goal <button class="clear-link" id="goalEdit" type="button">Change goal</button></p>
+          <p class="progress-hours" id="hoursTotal"></p>
         </div>
         <div class="progress-pct" id="hoursPct">0%</div>
       </div>
-      <div class="progress-track" role="progressbar" id="hoursBar" aria-label="Volunteer hours toward graduation" aria-valuemin="0" aria-valuemax="75" aria-valuenow="0">
+      <div class="progress-track" role="progressbar" id="hoursBar" aria-label="Volunteer hours toward your goal" aria-valuemin="0" aria-valuenow="0">
         <div class="progress-fill" id="hoursFill"></div>
       </div>
       <p class="progress-msg" id="hoursMsg"></p>
@@ -1296,7 +1319,18 @@
     try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
   }
 
-  var HOURS_GOAL = 75;
+  // Each person sets their own goal the first time they open My hours; null means not set yet.
+  var GOAL_KEY = "groundwork:goal";
+  function validGoal(n) { return typeof n === "number" && n >= 1 && n <= 10000; }
+  function loadGoal() {
+    try {
+      var n = Number(localStorage.getItem(GOAL_KEY));
+      return validGoal(n) ? n : null;
+    } catch (e) { return null; }
+  }
+  function saveGoal(n) {
+    try { localStorage.setItem(GOAL_KEY, String(n)); } catch (e) {}
+  }
   var HOURS_KEY = "groundwork:hours";
   function loadHours() {
     try {
@@ -1318,6 +1352,8 @@
     search: null, // { zip, coords, approx }
     favorites: loadFavorites(),
     hoursLog: loadHours(),
+    hoursGoal: loadGoal(),
+    editingGoal: false,
     ai: null, // { query, order: [ids], reasons: {id: why} } from the last "Ask AI" for this exact query
     tab: "browse" // "browse" | "favorites" | "progress" | "about"
   };
@@ -1856,30 +1892,72 @@
 
   function fmtHours(n) { return String(Math.round(n * 100) / 100); }
 
-  function renderProgress() {
-    var total = state.hoursLog.reduce(function (sum, e) { return sum + e.hours; }, 0);
-    var pct = Math.min(100, (total / HOURS_GOAL) * 100);
-    var remaining = Math.max(0, HOURS_GOAL - total);
+  var goalForm = document.getElementById("goalForm");
+  var goalInput = document.getElementById("goalInput");
+  var goalError = document.getElementById("goalError");
+  var goalCancel = document.getElementById("goalCancel");
+  var hoursCard = document.getElementById("hoursCard");
 
-    hoursBadge.textContent = fmtHours(total) + " / " + HOURS_GOAL;
+  goalForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = Math.round(Number(goalInput.value) * 100) / 100;
+    if (!validGoal(n)) { goalError.classList.add("show"); goalInput.focus(); return; }
+    goalError.classList.remove("show");
+    state.hoursGoal = n;
+    state.editingGoal = false;
+    saveGoal(n);
+    render();
+  });
+  document.getElementById("goalEdit").addEventListener("click", function () {
+    state.editingGoal = true;
+    goalInput.value = String(state.hoursGoal);
+    render();
+    goalInput.focus();
+    goalInput.select();
+  });
+  goalCancel.addEventListener("click", function () {
+    state.editingGoal = false;
+    goalError.classList.remove("show");
+    render();
+  });
+
+  function renderProgress() {
+    var total = Math.round(state.hoursLog.reduce(function (sum, e) { return sum + e.hours; }, 0) * 100) / 100;
+    var goal = state.hoursGoal;
+
+    hoursBadge.textContent = goal ? fmtHours(total) + " / " + fmtHours(goal) : fmtHours(total) + (total === 1 ? " hr" : " hrs");
     if (state.tab !== "progress") return;
 
-    document.getElementById("hoursTotal").innerHTML = fmtHours(total) + " <span>/ " + HOURS_GOAL + " hours</span>";
+    goalForm.hidden = !!goal && !state.editingGoal;
+    goalCancel.hidden = !goal;
+    document.getElementById("goalTitle").textContent = goal ? "Change your volunteering goal" : "Set your volunteering goal";
+    hoursCard.hidden = !goal;
+    if (goal) renderGoalProgress(total, goal);
+    renderHoursLog();
+  }
+
+  function renderGoalProgress(total, goal) {
+    var pct = Math.min(100, (total / goal) * 100);
+    var remaining = Math.max(0, goal - total);
+    document.getElementById("hoursTotal").innerHTML = fmtHours(total) + " <span>/ " + fmtHours(goal) + (goal === 1 ? " hour" : " hours") + "</span>";
     document.getElementById("hoursPct").textContent = Math.floor(pct) + "%";
     var fill = document.getElementById("hoursFill");
     fill.style.width = pct + "%";
     fill.classList.toggle("done", remaining === 0);
     var bar = document.getElementById("hoursBar");
-    bar.setAttribute("aria-valuenow", String(Math.min(total, HOURS_GOAL)));
+    bar.setAttribute("aria-valuemax", String(goal));
+    bar.setAttribute("aria-valuenow", String(Math.min(total, goal)));
     document.getElementById("hoursMsg").innerHTML = remaining === 0
-      ? "<strong>You've met the 75-hour graduation requirement!</strong> Keep logging any extra hours you volunteer."
-      : "<strong>" + fmtHours(remaining) + " more " + (remaining === 1 ? "hour" : "hours") + "</strong> needed to meet the 75-hour graduation requirement.";
+      ? "<strong>You reached your goal!</strong> Keep logging, or set a new goal to aim for."
+      : "<strong>" + fmtHours(remaining) + " more " + (remaining === 1 ? "hour" : "hours") + "</strong> to reach your goal.";
+  }
 
+  function renderHoursLog() {
     logList.innerHTML = "";
     if (!state.hoursLog.length) {
       var empty = document.createElement("li");
       empty.className = "empty-state";
-      empty.innerHTML = "<strong>No hours logged yet</strong>Add your first volunteer shift above to start tracking.";
+      empty.innerHTML = "<strong>No hours logged yet</strong>" + (state.hoursGoal ? "Add your first volunteer shift above to start tracking." : "Set your goal above, then add your first volunteer shift.");
       logList.appendChild(empty);
       return;
     }
