@@ -22,7 +22,7 @@
     --btn-ink: #1cb2d6;
     --btn-ink-text: #ffffff;
     --focus: #1cb2d6;
-    --fav: #fb5679;
+    --fav: #fb5679; --amber: #fdefcb; --amber-ink: #835400; --amber-line: #f0bd4c; --edge-blue: #12829c; --edge-soft: #ccd4e2;
     --shadow: rgba(24, 34, 66, 0.14);
     --card-shadow: rgba(24, 34, 66, 0.08);
   }
@@ -45,7 +45,7 @@
       --btn-ink: #4fd5f2;
       --btn-ink-text: #0b1620;
       --focus: #4fd5f2;
-      --fav: #ff7f96;
+      --fav: #ff7f96; --amber: #40310f; --amber-ink: #ffd987; --amber-line: #b98a26; --edge-blue: #1f8ea9; --edge-soft: #0d1017;
       --shadow: rgba(0, 0, 0, 0.4);
       --card-shadow: rgba(0, 0, 0, 0.32);
     }
@@ -68,7 +68,7 @@
     --btn-ink: #4fd5f2;
     --btn-ink-text: #0b1620;
     --focus: #4fd5f2;
-    --fav: #ff7f96;
+    --fav: #ff7f96; --amber: #40310f; --amber-ink: #ffd987; --amber-line: #b98a26; --edge-blue: #1f8ea9; --edge-soft: #0d1017;
     --shadow: rgba(0, 0, 0, 0.4);
     --card-shadow: rgba(0, 0, 0, 0.32);
   }
@@ -364,7 +364,7 @@
   }
   .tab-btn[aria-current="page"] .tab-count { color: var(--gold-ink); background: var(--gold-soft); border-color: var(--gold-soft-border); }
 
-  #browsePanel, #favoritesPanel, #progressPanel, #faqPanel, #aboutPanel { margin-top: 1.5rem; }
+  #browsePanel, #favoritesPanel, #progressPanel, #calendarPanel, #faqPanel, #aboutPanel { margin-top: 1.5rem; }
 
 
   /* ---------- Progress tracker ---------- */
@@ -381,7 +381,6 @@
   }
   .goal-title { margin: 0; font-weight: 700; font-size: 1.35rem; }
   .goal-sub { margin: 0.35rem 0 1.1rem; font-size: 0.95rem; color: var(--ink-soft); }
-  .goal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
   .goal-field { display: flex; align-items: center; gap: 0.55rem; font-weight: 600; color: var(--ink-soft); }
   .goal-field input {
     width: 7.5rem;
@@ -418,8 +417,7 @@
   .progress-msg strong { color: var(--ink); }
 
   .log-form {
-    margin-top: 1.5rem;
-    display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: flex-end;
+    display: flex; gap: 0.9rem 0.6rem; flex-wrap: wrap; align-items: flex-end;
   }
   .log-form label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); }
   .log-form label.grow { flex: 1 1 240px; }
@@ -467,7 +465,12 @@
   .combo-hint.matched { color: var(--gold-ink); }
   .log-item .log-title { display: block; font-weight: 500; font-size: 0.8rem; color: var(--ink-mute); }
   .log-form input, .log-form select { text-transform: none; letter-spacing: 0; }
-  .log-form .btn-search { padding: 0.75rem 1.2rem; }
+  .log-form .combo-field, .log-form .cal-foot { flex: 1 1 100%; }
+  .log-form .combo-hint, .log-form .log-error { flex: 1 1 100%; margin: 0; }
+  #logDialog { width: min(480px, calc(100vw - 2rem)); }
+  #logDialog .combo-toggle { top: 21px; } /* stay on the text box when the list opens below it */
+  #logDialog .combo-list { position: static; margin-top: 6px; max-height: 240px; box-shadow: none; } /* grows the pop-up instead of being cut off */
+  #hoursCard > .btn-search { margin-top: 1.1rem; }
   .log-error { font-size: 0.78rem; color: #b5482f; margin: 0.5rem 0 0; display: none; }
   .log-error.show { display: block; }
 
@@ -483,22 +486,6 @@
   .log-item .log-org { flex: 1; font-weight: 600; font-size: 0.93rem; min-width: 0; overflow-wrap: anywhere; }
   .log-item .log-date { font-size: 0.82rem; color: var(--ink-mute); white-space: nowrap; }
   .log-item .log-hrs { font-weight: 700; font-size: 0.9rem; color: var(--gold-ink); white-space: nowrap; }
-  .log-hrs-input {
-    width: 5.2rem;
-    border: 1.5px solid var(--gold); border-radius: 8px;
-    background: var(--surface); color: var(--ink);
-    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.88rem; font-weight: 600;
-    padding: 0.3rem 0.45rem; outline: none;
-  }
-  .log-name-input, .log-date-input {
-    border: 1.5px solid var(--gold); border-radius: 8px;
-    background: var(--surface); color: var(--ink);
-    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.88rem;
-    padding: 0.3rem 0.5rem; outline: none; min-width: 0;
-  }
-  .log-name-input { flex: 1 1 220px; }
-  .log-hrs-input.invalid, .log-name-input.invalid, .log-date-input.invalid { border-color: #b5482f; }
-  .log-item.editing { flex-wrap: wrap; }
   .log-edit, .log-del {
     background: none; border: none; cursor: pointer; color: var(--ink-mute);
     width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none;
@@ -537,6 +524,83 @@
     margin-top: 0.9rem;
     display: flex; gap: 0.6rem; flex-wrap: wrap;
   }
+  /* ---------- My calendar ---------- */
+  .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; box-shadow: 0 6px 18px var(--card-shadow); }
+  .plan-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .plan-top strong { min-width: 10.5rem; text-align: center; font-size: 1.1rem; }
+  .plan-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .plan-day {
+    display: flex; flex-direction: column; gap: 3px; min-height: 88px; padding: 0.4rem; overflow: hidden;
+    background: var(--bg); color: var(--ink); border: 1.5px solid var(--border); border-radius: 10px;
+    text-align: left; cursor: pointer; font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .plan-day:hover { border-color: var(--gold); }
+  .plan-day:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .plan-day.past { opacity: 0.6; }
+  .plan-num { font-weight: 700; font-size: 0.88rem; }
+  .plan-day.today { border-color: var(--gold); }
+  .plan-day.today .plan-num { background: var(--btn-ink); color: var(--btn-ink-text); border-radius: 999px; padding: 0 0.45rem; align-self: flex-start; }
+  .plan-chip {
+    padding: 0.12rem 0.4rem; border-radius: 6px; font-size: 0.72rem; font-weight: 600; line-height: 1.4;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plan-chip.volunteer, .plan-tag.volunteer { background: var(--gold-soft); color: var(--gold-ink); border-left: 3px solid var(--gold); }
+  .plan-chip.signup, .plan-tag.signup { background: var(--amber); color: var(--amber-ink); border-left: 3px solid var(--amber-line); }
+  .plan-chip.done { text-decoration: line-through; opacity: 0.6; }
+  .plan-more { font-size: 0.7rem; color: var(--ink-mute); }
+  .plan-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.8rem 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+  .plan-dot { width: 11px; height: 11px; border-radius: 4px; }
+  .plan-dot + .plan-dot, .plan-key .signup { margin-left: 0.8rem; }
+  .plan-dot.volunteer { background: var(--gold); }
+  .plan-dot.signup { background: var(--amber-line); }
+  .plan-row { flex-wrap: wrap; gap: 0.6rem; }
+  .plan-row input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--gold); cursor: pointer; }
+  .plan-row .log-org { flex: 1 1 200px; }
+  .plan-row.done .log-org { text-decoration: line-through; color: var(--ink-mute); }
+  .plan-tag { padding: 0.15rem 0.55rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+  .plan-row .plan-late { color: #c0392b; font-weight: 700; }
+  .plan-btns { display: inline-flex; gap: 0.6rem; margin-left: auto; }
+  :root[data-theme="dark"] .plan-row .plan-late { color: #ff9c8c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plan-row .plan-late { color: #ff9c8c; } }
+  .plan-repeat { display: inline-block; width: 100%; margin-top: 0.15rem; font-size: 0.8rem; font-weight: 500; color: var(--ink-mute); }
+  .plan-link { display: inline-block; margin-top: 0.2rem; font-size: 0.85rem; font-weight: 700; color: var(--gold-ink); }
+  .plan-link:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .log-form select {
+    width: 100%; padding: 0.65rem 0.8rem; border: 1.5px solid var(--border); border-radius: 10px;
+    background: var(--surface); color: var(--ink); font: inherit; font-size: 0.95rem;
+  }
+  .log-form select:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .plan-pick { flex: 1 1 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 0.6rem 0.7rem; }
+  .plan-pick[hidden] { display: none; }
+  .plan-pick p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+  .plan-pick .cal-grid { min-height: 0; }
+  .plan-pick .cal-day { min-height: 36px; height: 36px; aspect-ratio: auto; }
+  .plan-pick #pickSummary { margin-top: 0.5rem; font-weight: 600; color: var(--ink); }
+  .plan-note { flex: 1 1 100%; margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+  #planDialog { width: min(480px, calc(100vw - 2rem)); }
+  .plan-day-list { margin: 0.8rem 0 0; }
+  #planForm { margin-top: 0.9rem; }
+  #planForm .plan-name, .plan-types { flex: 1 1 100%; }
+  #planForm > label { flex: 1 1 150px; }
+  .plan-types { display: flex; gap: 0.6rem; margin: 0; padding: 0; border: none; }
+  .plan-types legend { padding: 0; margin-bottom: 0.35rem; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); }
+  .log-form .plan-types label {
+    flex: 1; flex-direction: row; align-items: center; gap: 0.5rem; padding: 0.65rem 0.8rem; cursor: pointer;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 0.92rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink);
+  }
+  .log-form .plan-types label:has(:checked) { background: var(--gold-soft); border-color: var(--gold); }
+  .plan-types input { accent-color: var(--gold); }
+  @media (max-width: 640px) {
+    .plan-card { padding: 0.8rem; }
+    .plan-top { justify-content: center; }
+    .plan-day { min-height: 52px; padding: 0.25rem; align-items: center; }
+    .plan-day .plan-num { align-self: center; }
+    .plan-chip { width: 100%; height: 6px; padding: 0; border: none; font-size: 0; }
+    .plan-chip.volunteer { background: var(--gold); } .plan-chip.signup { background: var(--amber-line); }
+    .plan-more { display: none; }
+  }
+
   /* ---------- FAQs ---------- */
   .faq-group { max-width: 46rem; }
   .faq-group + .faq-group { margin-top: 2.2rem; }
@@ -865,6 +929,33 @@
     font-size: 0.95rem;
   }
   .empty-state strong { display: block; color: var(--ink-soft); font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.15rem; margin-bottom: 0.35rem; font-weight: 700; }
+
+  /* ---------- Raised buttons ----------
+     A solid lower edge makes buttons stand up; they lift on hover and press down on click.
+     Plain text links and the FAQ questions stay flat. */
+  .btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .fav-btn, .log-edit, .log-del, .tab-btn {
+    --edge: var(--edge-soft); --glow: 0 8px 16px var(--card-shadow);
+    box-shadow: 0 4px 0 var(--edge), var(--glow);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .btn-search, .btn-cta, .menu-btn, .pill[aria-pressed="true"] { --edge: var(--edge-blue); }
+  .menu-btn { --glow: 0 10px 22px rgba(28, 178, 214, 0.45); }
+  .filter-btn.on, .choice[aria-pressed="true"], .tab-btn[aria-current="page"] { --edge: var(--gold); }
+  .fav-btn, .log-edit, .log-del { --glow: 0 4px 8px rgba(0, 0, 0, 0.14); box-shadow: 0 3px 0 var(--edge), var(--glow); }
+  .log-edit, .log-del, .tab-btn { background: var(--surface); border: 1.5px solid var(--border); }
+  .tab-btn[aria-current="page"] { background: var(--gold-soft); border-color: var(--gold); }
+  .side-nav, .choice-list { gap: 0.7rem; }
+  .pill-row, .filter-row { row-gap: 0.85rem; }
+  .log-item { gap: 0.7rem; }
+  @media (hover: hover) {
+    :is(.btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .fav-btn, .log-edit, .log-del, .tab-btn):hover {
+      transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge), var(--glow); opacity: 1;
+    }
+  }
+  :is(.btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .fav-btn, .log-edit, .log-del, .tab-btn):active {
+    transform: translateY(3px); box-shadow: 0 1px 0 var(--edge);
+  }
+  :is(.btn-search, .ai-btn):disabled { transform: none; opacity: 0.55; }
 </style>
 
 <div class="wrap">
@@ -875,6 +966,121 @@
       <span class="menu-label">Menu</span>
     </button>
   </div>
+
+  <dialog class="cal" id="goalDialog" aria-labelledby="goalTitle">
+    <form id="goalForm" novalidate>
+      <h2 class="cal-title" id="goalTitle">Set your volunteering goal</h2>
+      <p class="cal-sub">How many hours do you want to volunteer? You can change this any time.</p>
+      <label class="goal-field" for="goalInput"><input id="goalInput" type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="0" aria-describedby="goalError"> hours</label>
+      <p class="log-error" id="goalError">Enter a goal between 1 and 10,000 hours.</p>
+      <div class="cal-foot">
+        <button type="button" class="clear-link" data-close>Cancel</button>
+        <button type="submit" class="btn-search">Save goal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="cal" id="logDialog" aria-labelledby="logTitle">
+    <h2 class="cal-title" id="logTitle">Log hours</h2>
+    <p class="cal-sub">What did you do, when, and for how long?</p>
+    <form class="log-form" id="logForm" novalidate>
+        <div class="grow combo-field">
+          <label for="logOrgInput">Opportunity</label>
+          <div class="combo">
+            <input id="logOrgInput" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="logOrgList" placeholder="Choose or type what you did">
+            <button type="button" class="combo-toggle" id="logOrgToggle" aria-label="Show all opportunities" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul class="combo-list" id="logOrgList" role="listbox" aria-label="Matching opportunities" hidden></ul>
+          </div>
+        </div>
+        <label>Date
+          <input id="logDate" type="date">
+        </label>
+        <label>Hours
+          <input id="logHours" type="number" min="0.25" max="24" step="0.25" placeholder="0">
+        </label>
+      <p class="combo-hint" id="logOrgHint" aria-live="polite"></p>
+      <p class="log-error" id="logError">Type or pick an opportunity, and enter between 0.25 and 24 hours.</p>
+      <div class="cal-foot">
+        <button type="button" class="clear-link" data-close>Cancel</button>
+        <button type="submit" class="btn-search" id="logSubmit">Log hours</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="cal" id="planDialog" aria-labelledby="planTitle">
+    <h2 class="cal-title" id="planTitle">Add to calendar</h2>
+    <ul class="log-list plan-day-list" id="planDayList" hidden></ul>
+    <form class="log-form" id="planForm" novalidate>
+      <fieldset class="plan-types">
+        <legend>What is it?</legend>
+        <label><input type="radio" name="planType" value="volunteer" checked> <span>I'm volunteering</span></label>
+        <label><input type="radio" name="planType" value="signup"> <span>I need to sign up</span></label>
+      </fieldset>
+      <label class="plan-name">Opportunity
+        <input id="planName" type="text" list="planOpps" autocomplete="off" maxlength="200" placeholder="Type or pick an opportunity">
+      </label>
+      <datalist id="planOpps"></datalist>
+      <div class="plan-pick" id="planPick" role="group" aria-labelledby="pickLabel">
+        <p id="pickLabel"></p>
+        <div class="cal-nav">
+          <button type="button" class="side-close" id="pickPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <strong id="pickMonth" aria-live="polite"></strong>
+          <button type="button" class="side-close" id="pickNext" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="cal-grid" id="pickGrid"></div>
+        <p id="pickSummary" aria-live="polite"></p>
+      </div>
+      <label id="planDateWrap"><span id="planDateLabel">Date</span>
+        <input id="planDate" type="date">
+      </label>
+      <label>Time (optional)
+        <input id="planTime" type="time">
+      </label>
+      <label class="plan-name">Repeats
+        <select id="planRepeat">
+          <option value="">Doesn't repeat</option>
+          <option value="week"></option>
+          <option value="2weeks"></option>
+          <option value="monthday"></option>
+          <option value="monthweek"></option>
+        </select>
+      </label>
+      <label class="plan-name" id="planUntilWrap" hidden>Last day (optional)
+        <input id="planUntil" type="date">
+      </label>
+      <p class="plan-note" id="planNote" hidden>Changes apply to every date in this repeat.</p>
+      <p class="log-error" id="planError"></p>
+      <div class="cal-foot">
+        <button type="button" class="clear-link" data-close>Cancel</button>
+        <button type="submit" class="btn-search" id="planSubmit">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="cal" id="planDelDialog" aria-labelledby="planDelTitle">
+    <h2 class="cal-title" id="planDelTitle">Delete which dates?</h2>
+    <p class="cal-sub" id="planDelSub"></p>
+    <div class="choice-list" id="planDelChoices"></div>
+    <div class="cal-foot"><button type="button" class="clear-link" data-close>Cancel</button></div>
+  </dialog>
+
+  <dialog class="cal" id="rateDialog" aria-labelledby="rateTitle">
+    <h2 class="cal-title" id="rateTitle">How useful is Groundwork?</h2>
+    <div id="feedbackForm">
+      <p class="cal-sub">Tap a star to rate it.</p>
+      <div class="stars" role="radiogroup" aria-label="Rating from 1 to 5 stars" id="starRow"></div>
+      <div class="feedback-more" id="feedbackMore" hidden>
+        <label class="feedback-label" for="feedbackComment">Anything we should add or fix? <span>(optional)</span></label>
+        <textarea id="feedbackComment" rows="3" maxlength="1000" placeholder="e.g. more weekend opportunities near Glen Burnie"></textarea>
+        <button class="btn-search" id="feedbackSubmit" type="button">Send rating</button>
+        <p class="feedback-error" id="feedbackError" hidden>Couldn't send that — check your connection and try again.</p>
+      </div>
+    </div>
+    <p class="feedback-thanks" id="rateThanks" hidden>Thanks for rating Groundwork! 💛</p>
+    <div class="cal-foot"><button type="button" class="clear-link" data-close>Close</button></div>
+  </dialog>
 
   <dialog class="cal" id="distanceDialog" aria-labelledby="distanceTitle">
     <h2 class="cal-title" id="distanceTitle">How far will you go?</h2>
@@ -932,6 +1138,7 @@
       <button class="tab-btn" id="tabBrowse" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Browse opportunities</button>
       <button class="tab-btn" id="tabFavorites" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.7 8.4 2.3 5 6 5c2 0 3.6 1.3 6 4 2.4-2.7 4-4 6-4 3.7 0 5.3 3.4 3.5 7-2.5 4.5-9.5 9-9.5 9Z"/></svg>My favorites <span class="tab-count" id="favCountBadge">0</span></button>
       <button class="tab-btn" id="tabProgress" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>My hours <span class="tab-count" id="hoursBadge">0 hrs</span></button>
+      <button class="tab-btn" id="tabCalendar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>My calendar <span class="tab-count" id="planBadge">0</span></button>
       <button class="tab-btn" id="tabFaq" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.8.4-1.3 1-1.3 1.9M12 17h.01"/></svg>FAQs</button>
       <button class="tab-btn" id="tabAbout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c.4-3.4 2.7-5.5 5.5-5.5s5.1 2.1 5.5 5.5M14.5 20c.3-2.7 2-4.5 4.2-4.5"/></svg>About Us</button>
     </nav>
@@ -1041,16 +1248,11 @@
   </div>
 
   <div id="progressPanel" hidden>
-    <form class="progress-card" id="goalForm" novalidate hidden>
-      <h2 class="goal-title" id="goalTitle">Set your volunteering goal</h2>
-      <p class="goal-sub">How many hours do you want to volunteer? You can change this any time.</p>
-      <div class="goal-row">
-        <label class="goal-field" for="goalInput"><input id="goalInput" type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="0" aria-describedby="goalError"> hours</label>
-        <button class="btn-search" type="submit">Save goal</button>
-        <button class="clear-link" id="goalCancel" type="button" hidden>Cancel</button>
-      </div>
-      <p class="log-error" id="goalError">Enter a goal between 1 and 10,000 hours.</p>
-    </form>
+    <div class="progress-card" id="goalPrompt" hidden>
+      <h2 class="goal-title">Set your volunteering goal</h2>
+      <p class="goal-sub">Pick how many hours you want to volunteer, then log your hours to see how close you are.</p>
+      <button class="btn-search" id="goalOpen" type="button" aria-haspopup="dialog">Set a goal</button>
+    </div>
 
     <div class="progress-card" id="hoursCard" hidden>
       <div class="progress-top">
@@ -1064,32 +1266,32 @@
         <div class="progress-fill" id="hoursFill"></div>
       </div>
       <p class="progress-msg" id="hoursMsg"></p>
-
-      <form class="log-form" id="logForm" novalidate>
-        <div class="grow combo-field">
-          <label for="logOrgInput">Opportunity</label>
-          <div class="combo">
-            <input id="logOrgInput" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="logOrgList" placeholder="Choose or type what you did">
-            <button type="button" class="combo-toggle" id="logOrgToggle" aria-label="Show all opportunities" tabindex="-1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <ul class="combo-list" id="logOrgList" role="listbox" aria-label="Matching opportunities" hidden></ul>
-          </div>
-        </div>
-        <label>Date
-          <input id="logDate" type="date">
-        </label>
-        <label>Hours
-          <input id="logHours" type="number" min="0.25" max="24" step="0.25" placeholder="0">
-        </label>
-        <button class="btn-search" type="submit">Log hours</button>
-      </form>
-      <p class="combo-hint" id="logOrgHint" aria-live="polite"></p>
-      <p class="log-error" id="logError">Type or pick an opportunity, and enter between 0.25 and 24 hours.</p>
+      <button class="btn-search" id="logOpen" type="button" aria-haspopup="dialog">Log hours</button>
     </div>
 
     <h2 class="log-heading">Logged hours</h2>
     <ul class="log-list" id="logList"></ul>
+  </div>
+
+  <div id="calendarPanel" hidden>
+    <div class="plan-card">
+      <div class="plan-top">
+        <div class="cal-nav">
+          <button type="button" class="side-close" id="planPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <strong id="planMonth" aria-live="polite"></strong>
+          <button type="button" class="side-close" id="planNext" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <button class="btn-search" id="planAdd" type="button" aria-haspopup="dialog">Add to calendar</button>
+      </div>
+      <div class="plan-grid" id="planGrid"></div>
+      <p class="plan-key"><span class="plan-dot volunteer"></span> Volunteering <span class="plan-dot signup"></span> Sign up by this day</p>
+    </div>
+    <h2 class="log-heading">To do</h2>
+    <ul class="log-list" id="planList"></ul>
+    <div id="planDoneWrap" hidden>
+      <h2 class="log-heading">Done</h2>
+      <ul class="log-list" id="planDone"></ul>
+    </div>
   </div>
 
   <div id="faqPanel" hidden>
@@ -1129,7 +1331,7 @@
         </details>
         <details class="faq-item">
           <summary>Are the hours I log official?</summary>
-          <div class="faq-answer"><p>No. <strong>My hours</strong> is a personal tracker to help you reach your goal. It's saved only in the browser you're using, and nothing is sent to your school. Clearing your browser data erases it, so keep any official forms too.</p></div>
+          <div class="faq-answer"><p>No. <strong>My hours</strong> and <strong>My calendar</strong> are personal tools to help you reach your goal. They're saved only in the browser you're using, and nothing is sent to your school. Clearing your browser data erases them, so keep any official forms too.</p></div>
         </details>
         <details class="faq-item">
           <summary>Is everything in my area?</summary>
@@ -1160,16 +1362,10 @@
   </div>
 
   <section class="feedback-card" id="feedbackCard" aria-labelledby="feedbackTitle">
-    <div id="feedbackForm">
+    <div id="feedbackPrompt">
       <h2 class="feedback-title" id="feedbackTitle">How useful is Groundwork?</h2>
       <p class="feedback-sub">Rate the site — it's anonymous and helps us improve.</p>
-      <div class="stars" role="radiogroup" aria-label="Rating from 1 to 5 stars" id="starRow"></div>
-      <div class="feedback-more" id="feedbackMore" hidden>
-        <label class="feedback-label" for="feedbackComment">Anything we should add or fix? <span>(optional)</span></label>
-        <textarea id="feedbackComment" rows="3" maxlength="1000" placeholder="e.g. more weekend opportunities near Glen Burnie"></textarea>
-        <button class="btn-search" id="feedbackSubmit" type="button">Send rating</button>
-        <p class="feedback-error" id="feedbackError" hidden>Couldn't send that — check your connection and try again.</p>
-      </div>
+      <button class="btn-search" id="rateOpen" type="button" aria-haspopup="dialog">Rate Groundwork</button>
     </div>
     <p class="feedback-thanks" id="feedbackThanks" hidden>Thanks for rating Groundwork! 💛</p>
   </section>
@@ -1618,6 +1814,20 @@
     try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
   }
 
+  // My calendar: { id, type: "volunteer" | "signup", name, date, time, done, logged }
+  // Repeating items also have { repeat: "week" | "2weeks" | "monthday" | "monthweek", until,
+  // skip: [dates removed], marks: { date: { done, logged } } }; `date` is then the first day.
+  var PLANS_KEY = "groundwork:plans";
+  function loadPlans() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(PLANS_KEY) || "[]");
+      return Array.isArray(arr) ? arr.filter(function (p) { return p && p.name && p.date; }) : [];
+    } catch (e) { return []; }
+  }
+  function savePlans() {
+    try { localStorage.setItem(PLANS_KEY, JSON.stringify(state.plans)); } catch (e) {}
+  }
+
   // Each person sets their own goal the first time they open My hours; null means not set yet.
   var GOAL_KEY = "groundwork:goal";
   function validGoal(n) { return typeof n === "number" && n >= 1 && n <= 10000; }
@@ -1654,9 +1864,9 @@
     favorites: loadFavorites(),
     hoursLog: loadHours(),
     hoursGoal: loadGoal(),
-    editingGoal: false,
+    plans: loadPlans(),
     ai: null, // { query, order: [ids], reasons: {id: why} } from the last "Ask AI" for this exact query
-    tab: "browse" // "browse" | "favorites" | "progress" | "faq" | "about"
+    tab: "browse" // "browse" | "favorites" | "progress" | "calendar" | "faq" | "about"
   };
 
   function clearAllFavorites() {
@@ -1708,6 +1918,8 @@
   var tabFavorites = document.getElementById("tabFavorites");
   var favCountBadge = document.getElementById("favCountBadge");
   var tabProgress = document.getElementById("tabProgress");
+  var tabCalendar = document.getElementById("tabCalendar");
+  var calendarPanel = document.getElementById("calendarPanel");
   var tabFaq = document.getElementById("tabFaq");
   var faqPanel = document.getElementById("faqPanel");
   var tabAbout = document.getElementById("tabAbout");
@@ -1931,8 +2143,8 @@
   var sideMenu = document.getElementById("sideMenu");
   var sectionTitle = document.getElementById("sectionTitle");
   var feedbackCard = document.getElementById("feedbackCard");
-  var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, faq: tabFaq, about: tabAbout };
-  var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours", faq: "FAQs" };
+  var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, calendar: tabCalendar, faq: tabFaq, about: tabAbout };
+  var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours", calendar: "My calendar", faq: "FAQs" };
   document.getElementById("menuBtn").addEventListener("click", function () { sideMenu.showModal(); });
   document.getElementById("menuClose").addEventListener("click", function () { sideMenu.close(); });
   // A click on the dimmed page lands on the dialog itself, outside its box.
@@ -1960,6 +2172,7 @@
     browsePanel.hidden = tab !== "browse";
     favoritesPanel.hidden = tab !== "favorites";
     progressPanel.hidden = tab !== "progress";
+    calendarPanel.hidden = tab !== "calendar";
     faqPanel.hidden = tab !== "faq";
     aboutPanel.hidden = tab !== "about";
     // One survey card, shared by every section: top of About Us, bottom of the others.
@@ -2173,6 +2386,7 @@
       e.preventDefault();
       choose(comboActive);
     } else if (e.key === "Escape" && !logOrgList.hidden) {
+      e.preventDefault(); // close the suggestions, not the whole pop-up
       closeCombo();
     }
   });
@@ -2182,6 +2396,36 @@
     logOrgInput.focus();
     showAll();
   });
+
+  // One pop-up for both jobs: logging new hours, and editing an entry (editingEntry is set).
+  var logDialog = document.getElementById("logDialog");
+  var editingEntry = null;
+  function entryLabel(entry) { return entry.title ? entry.title + " — " + entry.org : entry.org; }
+
+  var loggingPlan = null; // the calendar item these hours came from, if any
+
+  function openLog(entry, plan) {
+    editingEntry = entry || null;
+    loggingPlan = plan || null;
+    document.getElementById("logTitle").textContent = entry ? "Edit hours" : "Log hours";
+    document.getElementById("logSubmit").textContent = entry ? "Save changes" : "Log hours";
+    logError.classList.remove("show");
+    setHint("");
+    pickedOpp = null;
+    pickedCustom = !!entry; // an entry's name is kept as it is unless it gets changed
+    logOrgInput.value = entry ? entryLabel(entry) : plan ? plan.name : "";
+    logHours.value = entry ? String(entry.hours) : "";
+    if (entry || plan) logDate.value = (entry || plan).date;
+    closeCombo();
+    logDialog.showModal();
+  }
+  document.getElementById("logOpen").addEventListener("click", function () { openLog(); });
+
+  function showLogError(text, field) {
+    logError.textContent = text;
+    logError.classList.add("show");
+    if (field) field.focus();
+  }
 
   logForm.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -2197,122 +2441,26 @@
       }
     }
     var hrs = Number(logHours.value);
-    if (!logDate.value) {
-      logError.textContent = "Pick the date you volunteered.";
-      logError.classList.add("show");
-      logDate.focus();
-      return;
+    if (!logDate.value) return showLogError("Pick the date you volunteered.", logDate);
+    if (logDate.value > todayISO()) return showLogError("That date is in the future — pick today or an earlier day.");
+    if (!text || !(hrs >= 0.25 && hrs <= 24)) return showLogError(LOG_ERROR_DEFAULT);
+
+    var entry = editingEntry || { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7) };
+    if (!editingEntry || text !== entryLabel(entry)) {
+      entry.org = opp ? opp.org : text;
+      if (opp) entry.title = opp.title; else delete entry.title;
     }
-    if (logDate.value > todayISO()) {
-      logError.textContent = "That date is in the future — pick today or an earlier day.";
-      logError.classList.add("show");
-      return;
-    }
-    logError.textContent = LOG_ERROR_DEFAULT;
-    if (!text || !(hrs >= 0.25 && hrs <= 24)) {
-      logError.classList.add("show");
-      return;
-    }
-    logError.classList.remove("show");
-    var entry = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), org: opp ? opp.org : text, date: logDate.value, hours: Math.round(hrs * 100) / 100 };
-    if (opp) entry.title = opp.title;
-    state.hoursLog.push(entry);
+    entry.date = logDate.value;
+    entry.hours = Math.round(hrs * 100) / 100;
+    if (!editingEntry) state.hoursLog.push(entry);
     saveHours(state.hoursLog);
-    logOrgInput.value = "";
-    pickedOpp = null; pickedCustom = false;
-    setHint("");
-    closeCombo();
-    logHours.value = "";
+    if (loggingPlan) { var mark = planMark(loggingPlan.plan, loggingPlan.date); mark.done = mark.logged = true; savePlans(); }
+    logDialog.close();
     render();
   });
 
+  var TRASH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
   var PENCIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></svg>';
-  var CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  var X_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-
-  // Edit a logged entry in place — opportunity, date and hours. Enter or ✓ saves, Esc or ✕ cancels.
-  // The name box suggests listings; picking one links the entry to it, other text is kept as written.
-  var oppLabelList = document.createElement("datalist");
-  oppLabelList.id = "oppLabelList";
-  ALL_BY_ORG.forEach(function (o) {
-    var opt = document.createElement("option");
-    opt.value = oppLabel(o);
-    oppLabelList.appendChild(opt);
-  });
-  document.body.appendChild(oppLabelList);
-
-  function entryLabel(entry) { return entry.title ? entry.title + " — " + entry.org : entry.org; }
-
-  function startEditEntry(li, entry) {
-    var name = document.createElement("input");
-    name.type = "text"; name.className = "log-name-input";
-    name.value = entryLabel(entry);
-    name.setAttribute("list", "oppLabelList");
-    name.setAttribute("aria-label", "Opportunity");
-    var date = document.createElement("input");
-    date.type = "date"; date.className = "log-date-input";
-    date.value = entry.date || todayISO();
-    date.max = todayISO();
-    date.setAttribute("aria-label", "Date");
-    var hrs = document.createElement("input");
-    hrs.type = "number"; hrs.min = "0.25"; hrs.max = "24"; hrs.step = "0.25";
-    hrs.className = "log-hrs-input"; hrs.value = String(entry.hours);
-    hrs.setAttribute("aria-label", "Hours");
-    var save = document.createElement("button");
-    save.className = "log-edit"; save.type = "button"; save.setAttribute("aria-label", "Save changes"); save.innerHTML = CHECK_ICON;
-    var cancel = document.createElement("button");
-    cancel.className = "log-del"; cancel.type = "button"; cancel.setAttribute("aria-label", "Cancel editing"); cancel.innerHTML = X_ICON;
-
-    li.innerHTML = "";
-    li.classList.add("editing");
-    [name, date, hrs, save, cancel].forEach(function (el) { li.appendChild(el); });
-    name.focus(); name.select();
-
-    function commit() {
-      var text = name.value.trim();
-      var h = Number(hrs.value);
-      var ok = true;
-      if (!text) { name.classList.add("invalid"); ok = false; }
-      if (!date.value || date.value > todayISO()) { date.classList.add("invalid"); date.title = "Pick today or an earlier day"; ok = false; }
-      if (!(h >= 0.25 && h <= 24)) { hrs.classList.add("invalid"); ok = false; }
-      if (!ok) return;
-      var changes = { date: date.value, hours: Math.round(h * 100) / 100 };
-      if (text !== entryLabel(entry)) {
-        var lower = text.toLowerCase();
-        var opp = OPPS.filter(function (o) { return oppLabel(o).toLowerCase() === lower; })[0] || null;
-        if (!opp) {
-          var orgHits = OPPS.filter(function (o) { return o.org.toLowerCase() === lower; });
-          if (orgHits.length === 1) opp = orgHits[0];
-        }
-        changes.org = opp ? opp.org : text;
-        changes.title = opp ? opp.title : null;
-      }
-      updateEntry(entry.id, changes);
-    }
-    save.addEventListener("click", commit);
-    cancel.addEventListener("click", function () { render(); });
-    [name, date, hrs].forEach(function (el) {
-      el.addEventListener("input", function () { el.classList.remove("invalid"); });
-      el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); commit(); }
-        else if (e.key === "Escape") { render(); }
-      });
-    });
-  }
-
-  function updateEntry(id, changes) {
-    state.hoursLog.forEach(function (e) {
-      if (e.id !== id) return;
-      e.date = changes.date;
-      e.hours = changes.hours;
-      if ("org" in changes) {
-        e.org = changes.org;
-        if (changes.title) e.title = changes.title; else delete e.title;
-      }
-    });
-    saveHours(state.hoursLog);
-    render();
-  }
 
   function deleteHours(id) {
     state.hoursLog = state.hoursLog.filter(function (e) { return e.id !== id; });
@@ -2325,7 +2473,7 @@
   var goalForm = document.getElementById("goalForm");
   var goalInput = document.getElementById("goalInput");
   var goalError = document.getElementById("goalError");
-  var goalCancel = document.getElementById("goalCancel");
+  var goalDialog = document.getElementById("goalDialog");
   var hoursCard = document.getElementById("hoursCard");
 
   goalForm.addEventListener("submit", function (e) {
@@ -2334,22 +2482,19 @@
     if (!validGoal(n)) { goalError.classList.add("show"); goalInput.focus(); return; }
     goalError.classList.remove("show");
     state.hoursGoal = n;
-    state.editingGoal = false;
     saveGoal(n);
+    goalDialog.close();
     render();
   });
-  document.getElementById("goalEdit").addEventListener("click", function () {
-    state.editingGoal = true;
-    goalInput.value = String(state.hoursGoal);
-    render();
-    goalInput.focus();
-    goalInput.select();
-  });
-  goalCancel.addEventListener("click", function () {
-    state.editingGoal = false;
+  function openGoal() {
+    document.getElementById("goalTitle").textContent = state.hoursGoal ? "Change your volunteering goal" : "Set your volunteering goal";
+    goalInput.value = state.hoursGoal ? String(state.hoursGoal) : "";
     goalError.classList.remove("show");
-    render();
-  });
+    goalDialog.showModal();
+    goalInput.select();
+  }
+  document.getElementById("goalOpen").addEventListener("click", openGoal);
+  document.getElementById("goalEdit").addEventListener("click", openGoal);
 
   function renderProgress() {
     var total = Math.round(state.hoursLog.reduce(function (sum, e) { return sum + e.hours; }, 0) * 100) / 100;
@@ -2359,20 +2504,19 @@
     renderGoalStrip(total, goal);
     if (state.tab !== "progress") return;
 
-    goalForm.hidden = !!goal && !state.editingGoal;
-    goalCancel.hidden = !goal;
-    document.getElementById("goalTitle").textContent = goal ? "Change your volunteering goal" : "Set your volunteering goal";
+    document.getElementById("goalPrompt").hidden = !!goal;
     hoursCard.hidden = !goal;
     if (goal) renderGoalProgress(total, goal);
     renderHoursLog();
   }
 
-  // "28 more hours to reach your goal" on every section; clicking it opens My hours.
+  // "28 more hours to reach your goal" on every section; clicking it opens My hours, or the
+  // goal pop-up when there's no goal yet.
   var goalStrip = document.getElementById("goalStrip");
   goalStrip.addEventListener("click", function () {
+    if (!state.hoursGoal) { openGoal(); return; }
     setTab("progress");
     sectionTitle.focus();
-    if (!state.hoursGoal) goalInput.focus();
   });
   function renderGoalStrip(total, goal) {
     goalStrip.hidden = state.tab === "progress";
@@ -2426,15 +2570,369 @@
       var edit = document.createElement("button");
       edit.className = "log-edit"; edit.type = "button"; edit.setAttribute("aria-label", "Edit entry for " + entry.org);
       edit.innerHTML = PENCIL_ICON;
-      edit.addEventListener("click", function () { startEditEntry(li, entry); });
+      edit.addEventListener("click", function () { openLog(entry); });
       var del = document.createElement("button");
       del.className = "log-del"; del.type = "button"; del.setAttribute("aria-label", "Delete entry for " + entry.org);
-      del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+      del.innerHTML = TRASH_ICON;
       del.addEventListener("click", function () { deleteHours(entry.id); });
       li.appendChild(org); li.appendChild(date); li.appendChild(hrs); li.appendChild(edit); li.appendChild(del);
       logList.appendChild(li);
     });
   }
+
+  // ---------------- my calendar ----------------
+  var planDialog = document.getElementById("planDialog");
+  var planForm = document.getElementById("planForm");
+  var planName = document.getElementById("planName");
+  var planDate = document.getElementById("planDate");
+  var planTime = document.getElementById("planTime");
+  var planError = document.getElementById("planError");
+  var planView = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  var editingPlan = null;
+  var planDay = null; // the day whose items are listed in the open pop-up
+
+  ALL_BY_ORG.forEach(function (o) {
+    var opt = document.createElement("option");
+    opt.value = oppLabel(o);
+    document.getElementById("planOpps").appendChild(opt);
+  });
+
+  function planType() { return planForm.elements.planType.value; }
+  function setPlanType(type) {
+    planForm.elements.planType.value = type;
+    document.getElementById("planDateLabel").textContent = type === "signup" ? "Sign up by" : "Date";
+  }
+  planForm.addEventListener("change", function () { setPlanType(planType()); refreshRepeat(); });
+
+  // ---- adding: tap as many days as you like. Editing changes one item, so it uses the plain date box.
+  var picks = new Set();
+  var pickView = null; // first day of the month shown in the pop-up
+  function pickDates() { return editingPlan ? (planDate.value ? [planDate.value] : []) : Array.from(picks).sort(); }
+  function renderPicks() {
+    var y = pickView.getFullYear(), mo = pickView.getMonth(), today = todayISO(), grid = document.getElementById("pickGrid");
+    document.getElementById("pickMonth").textContent = pickView.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    grid.innerHTML = "";
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(function (n) {
+      var el = document.createElement("span"); el.className = "cal-dow"; el.textContent = n; grid.appendChild(el);
+    });
+    for (var n = 1, last = new Date(y, mo + 1, 0).getDate(); n <= last; n++) {
+      var date = new Date(y, mo, n), b = document.createElement("button");
+      b.type = "button"; b.textContent = n; b.dataset.pick = isoOf(date);
+      b.className = "cal-day" + (b.dataset.pick === today ? " today" : "");
+      b.setAttribute("aria-label", date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" }));
+      b.setAttribute("aria-pressed", picks.has(b.dataset.pick) ? "true" : "false");
+      if (n === 1) b.style.gridColumnStart = date.getDay() + 1;
+      grid.appendChild(b);
+    }
+  }
+  document.getElementById("pickGrid").addEventListener("click", function (e) {
+    var b = e.target.closest(".cal-day");
+    if (!b) return;
+    if (!picks.delete(b.dataset.pick)) picks.add(b.dataset.pick);
+    b.setAttribute("aria-pressed", picks.has(b.dataset.pick) ? "true" : "false");
+    planError.classList.remove("show");
+    refreshRepeat();
+  });
+  function shiftPick(by) { pickView = new Date(pickView.getFullYear(), pickView.getMonth() + by, 1); renderPicks(); }
+  document.getElementById("pickPrev").addEventListener("click", function () { shiftPick(-1); });
+  document.getElementById("pickNext").addEventListener("click", function () { shiftPick(1); });
+
+  // ---- repeating items: dates are worked out from the rule, never stored one by one
+  var planRepeat = document.getElementById("planRepeat");
+  var planUntil = document.getElementById("planUntil");
+  function dateOf(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(iso, n) { var d = dateOf(iso); d.setDate(d.getDate() + n); return isoOf(d); }
+  function daysBetween(a, b) { return Math.round((dateOf(b) - dateOf(a)) / 864e5); } // rounding absorbs clock changes
+  function monthEnd(d) { return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); }
+
+  function repeatLabel(rule, iso) {
+    if (!iso) return { week: "Every week", "2weeks": "Every 2 weeks", monthday: "Every month, same date", monthweek: "Every month, same weekday" }[rule];
+    var d = dateOf(iso), n = d.getDate(), day = d.toLocaleDateString(undefined, { weekday: "long" });
+    if (rule === "week") return "Every " + day;
+    if (rule === "2weeks") return "Every other " + day;
+    if (rule === "monthweek") return "Every month on the " + ["1st", "2nd", "3rd", "4th", "last"][Math.ceil(n / 7) - 1] + " " + day;
+    var end = n > 10 && n < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th";
+    return "Every month on the " + n + end;
+  }
+  function refreshRepeat() {
+    var dates = pickDates();
+    Array.prototype.forEach.call(planRepeat.options, function (o) { if (o.value) o.textContent = repeatLabel(o.value, dates.length === 1 ? dates[0] : ""); });
+    document.getElementById("planUntilWrap").hidden = !planRepeat.value;
+    if (planRepeat.value) document.getElementById("planDateLabel").textContent = planType() === "signup" ? "First sign up by" : "First day";
+    planUntil.min = dates[dates.length - 1] || "";
+    if (editingPlan) return;
+    document.getElementById("pickLabel").textContent = (planType() === "signup" ? "Tap every day you need to sign up by" : "Tap every day you're volunteering") +
+      (planRepeat.value ? ". Each one will repeat." : ".");
+    document.getElementById("pickSummary").textContent = !dates.length ? "No days picked yet" :
+      dates.length > 4 ? dates.length + " days picked" : dates.map(shortDate).join(" \u00B7 ");
+    document.getElementById("planSubmit").textContent = dates.length > 1 ? "Add " + dates.length + " days" : "Add";
+  }
+
+  // Does this item fall on this day?
+  function occursOn(plan, iso) {
+    if (!plan.repeat) return iso === plan.date;
+    if ((plan.skip || []).indexOf(iso) > -1) return false;
+    if (plan.marks && plan.marks[iso] && plan.marks[iso].done) return true; // finished days stay, even if the repeat changes
+    if (iso < plan.date || (plan.until && iso > plan.until)) return false;
+    if (plan.repeat === "week") return daysBetween(plan.date, iso) % 7 === 0;
+    if (plan.repeat === "2weeks") return daysBetween(plan.date, iso) % 14 === 0;
+    var a = dateOf(plan.date), b = dateOf(iso), n = b.getDate();
+    if (plan.repeat === "monthday") return n === Math.min(a.getDate(), monthEnd(b)); // the 31st becomes the last day of shorter months
+    var nth = Math.ceil(a.getDate() / 7);
+    return a.getDay() === b.getDay() && (nth === 5 ? n + 7 > monthEnd(b) : Math.ceil(n / 7) === nth);
+  }
+  // Where a day's done/logged ticks live: on the item itself, or per date when it repeats.
+  function planMark(plan, iso) {
+    if (!plan.repeat) return plan;
+    plan.marks = plan.marks || {};
+    return plan.marks[iso] = plan.marks[iso] || {};
+  }
+  function occurrence(plan, iso) {
+    var m = plan.repeat ? (plan.marks && plan.marks[iso]) || {} : plan;
+    return { plan: plan, type: plan.type, name: plan.name, time: plan.time, date: iso, done: !!m.done, logged: !!m.logged };
+  }
+  function plansOn(iso) {
+    return plansSorted(state.plans.filter(function (p) { return occursOn(p, iso); }).map(function (p) { return occurrence(p, iso); }));
+  }
+  // A repeat puts its next unfinished date on the to-do list, plus its latest past one if
+  // that was never ticked off, so the list doesn't fill up with months of dates.
+  function plansTodo() {
+    var out = [], today = todayISO();
+    state.plans.forEach(function (p) {
+      if (!p.repeat) { if (!p.done) out.push(occurrence(p, p.date)); return; }
+      var i, iso, o;
+      for (i = 1; i <= 62 && (iso = addDays(today, -i)) >= p.date; i++) {
+        if (occursOn(p, iso)) { o = occurrence(p, iso); if (!o.done) out.push(o); break; }
+      }
+      var from = p.date > today ? p.date : today;
+      for (i = 0; i <= 400; i++) {
+        iso = addDays(from, i);
+        if (p.until && iso > p.until) break;
+        if (occursOn(p, iso)) { o = occurrence(p, iso); if (!o.done) { out.push(o); break; } }
+      }
+    });
+    return plansSorted(out);
+  }
+  function plansDone() {
+    var out = [];
+    state.plans.forEach(function (p) {
+      if (!p.repeat) { if (p.done) out.push(occurrence(p, p.date)); return; }
+      Object.keys(p.marks || {}).forEach(function (iso) { if (p.marks[iso].done && occursOn(p, iso)) out.push(occurrence(p, iso)); });
+    });
+    return plansSorted(out).reverse();
+  }
+
+  function removePlan(plan) { state.plans = state.plans.filter(function (p) { return p !== plan; }); }
+  function plansChanged() { savePlans(); render(); renderPlanDay(); }
+  var planDelDialog = document.getElementById("planDelDialog");
+  function askDelete(occ) {
+    var plan = occ.plan, box = document.getElementById("planDelChoices");
+    document.getElementById("planDelSub").textContent = plan.name + " \u2014 " + repeatLabel(plan.repeat, plan.date);
+    box.innerHTML = "";
+    function choice(text, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choice"; b.textContent = text;
+      b.addEventListener("click", function () { fn(); planDelDialog.close(); plansChanged(); });
+      box.appendChild(b);
+    }
+    choice("Only " + shortDate(occ.date), function () {
+      plan.skip = (plan.skip || []).concat(occ.date);
+      if (plan.marks) delete plan.marks[occ.date];
+    });
+    if (occ.date > plan.date) choice("This one and all later ones", function () {
+      plan.until = addDays(occ.date, -1);
+      Object.keys(plan.marks || {}).forEach(function (iso) { if (iso >= occ.date) delete plan.marks[iso]; });
+    });
+    choice("All of them", function () { removePlan(plan); });
+    planDelDialog.showModal();
+  }
+
+  // Earliest first; untimed items come before timed ones on the same day.
+  function plansSorted(list) {
+    return list.slice().sort(function (a, b) {
+      var x = a.date + (a.time || ""), y = b.date + (b.time || "");
+      return x < y ? -1 : x > y ? 1 : 0;
+    });
+  }
+  function timeText(t) {
+    if (!t) return "";
+    var p = t.split(":");
+    return new Date(2000, 0, 1, +p[0], +p[1]).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  }
+
+  function openPlan(plan, day) {
+    editingPlan = plan || null;
+    planDay = plan ? null : day || null;
+    document.getElementById("planTitle").textContent = plan ? "Edit plan" : day ? shortDate(day) : "Add to calendar";
+    document.getElementById("planSubmit").textContent = plan ? "Save changes" : "Add";
+    planError.classList.remove("show");
+    setPlanType(plan ? plan.type : "volunteer");
+    planName.value = plan ? plan.name : "";
+    planDate.value = plan ? plan.date : "";
+    document.getElementById("planDateWrap").hidden = !plan;
+    document.getElementById("planPick").hidden = !!plan;
+    picks = new Set(day && !plan ? [day] : []);
+    var start = day ? dateOf(day) : planView;
+    pickView = new Date(start.getFullYear(), start.getMonth(), 1);
+    renderPicks();
+    planTime.value = plan && plan.time || "";
+    planRepeat.value = plan && plan.repeat || "";
+    planUntil.value = plan && plan.until || "";
+    document.getElementById("planNote").hidden = !(plan && plan.repeat);
+    refreshRepeat();
+    renderPlanDay();
+    if (!planDialog.open) planDialog.showModal();
+  }
+  function renderPlanDay() {
+    var list = document.getElementById("planDayList");
+    list.innerHTML = "";
+    var items = planDay ? plansOn(planDay) : [];
+    items.forEach(function (p) { list.appendChild(planRow(p)); });
+    list.hidden = !items.length;
+  }
+  document.getElementById("planAdd").addEventListener("click", function () { openPlan(); });
+
+  planForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = planName.value.trim();
+    var dates = pickDates(), lastDate = dates[dates.length - 1];
+    var badUntil = planRepeat.value && planUntil.value && planUntil.value < lastDate;
+    var problem = !name ? "Type or pick an opportunity." : !dates.length ? (editingPlan ? "Pick a date." : "Pick at least one day.") :
+      badUntil ? "The last day can't be before " + (dates.length > 1 ? shortDate(lastDate) : "the first day") + "." : "";
+    planError.textContent = problem;
+    planError.classList.toggle("show", !!problem);
+    if (problem) { (!name ? planName : dates.length ? planUntil : editingPlan ? planDate : document.querySelector("#pickGrid .cal-day")).focus(); return; }
+    if (editingPlan) fillPlan(editingPlan, name, dates[0]);
+    else {
+      var added = [];
+      dates.forEach(function (iso) {
+        // Two Saturdays set to repeat weekly are the same repeat, so it's only added once.
+        if (added.some(function (p) { return occursOn(p, iso); })) return;
+        var plan = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), done: false };
+        fillPlan(plan, name, iso);
+        added.push(plan);
+      });
+      state.plans = state.plans.concat(added);
+    }
+    savePlans();
+    var p = dates[0].split("-");
+    planView = new Date(+p[0], +p[1] - 1, 1); // show the month it landed in
+    planDialog.close();
+    render();
+  });
+
+  // Copies the form into an item, carrying its ticks over if it starts or stops repeating.
+  function fillPlan(plan, name, iso) {
+    var was = occurrence(plan, plan.repeat ? iso : plan.date), wasRepeat = plan.repeat;
+    plan.type = planType(); plan.name = name; plan.date = iso; plan.time = planTime.value;
+    plan.repeat = planRepeat.value;
+    plan.until = plan.repeat ? planUntil.value : "";
+    if (plan.repeat) {
+      plan.skip = (plan.skip || []).filter(function (iso) { return iso !== plan.date; });
+      if (!wasRepeat && was.date && (was.done || was.logged)) plan.marks = {}, plan.marks[was.date] = { done: was.done, logged: was.logged };
+      plan.done = plan.logged = false;
+    } else {
+      plan.done = was.done; plan.logged = was.logged;
+      delete plan.marks; delete plan.skip;
+    }
+  }
+
+  // The website for a calendar item, found by name; items people typed themselves have none.
+  var URL_BY_LABEL = {};
+  OPPS.forEach(function (o) { if (o && o.url) URL_BY_LABEL[oppLabel(o).toLowerCase()] = o.url; });
+
+  function planRow(occ) {
+    var plan = occ.plan;
+    var li = document.createElement("li");
+    li.className = "log-item plan-row" + (occ.done ? " done" : "");
+    function add(tag, cls, text) { var el = document.createElement(tag); el.className = cls; el.textContent = text; li.appendChild(el); return el; }
+    var box = add("input", "", "");
+    box.type = "checkbox"; box.checked = occ.done;
+    box.setAttribute("aria-label", "Done: " + plan.name);
+    box.addEventListener("change", function () { planMark(plan, occ.date).done = box.checked; plansChanged(); });
+    var label = add("span", "log-org", plan.name);
+    if (plan.repeat) {
+      var rep = document.createElement("span");
+      rep.className = "plan-repeat"; rep.textContent = "\u21BB " + repeatLabel(plan.repeat, plan.date);
+      label.appendChild(rep);
+    }
+    var url = URL_BY_LABEL[plan.name.toLowerCase()];
+    if (url) {
+      var link = document.createElement("a");
+      link.className = "plan-link"; link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = (plan.type === "signup" ? "Sign up on their website" : "Visit website") + " \u2197";
+      link.setAttribute("aria-label", link.textContent.slice(0, -2) + ": " + plan.name + " (opens in a new tab)");
+      label.appendChild(document.createElement("br"));
+      label.appendChild(link);
+    }
+    add("span", "plan-tag " + plan.type, plan.type === "signup" ? "Sign up by" : "Volunteering");
+    var late = !occ.done && occ.date < todayISO();
+    add("span", "log-date" + (late ? " plan-late" : ""), (late && plan.type === "signup" ? "Overdue: " : "") +
+      (occ.date === todayISO() ? "Today" : shortDate(occ.date)) + (plan.time ? ", " + timeText(plan.time) : ""));
+    // Already volunteered? Send it straight to My hours.
+    if (plan.type === "volunteer" && !occ.logged && occ.date <= todayISO()) {
+      add("button", "clear-link", "Log hours").addEventListener("click", function () { planDialog.close(); openLog(null, occ); });
+    }
+    var edit = add("button", "log-edit", ""); edit.innerHTML = PENCIL_ICON; edit.setAttribute("aria-label", "Edit " + plan.name);
+    edit.addEventListener("click", function () { openPlan(plan); });
+    var del = add("button", "log-del", ""); del.innerHTML = TRASH_ICON; del.setAttribute("aria-label", "Delete " + plan.name);
+    del.addEventListener("click", function () { if (plan.repeat) askDelete(occ); else { removePlan(plan); plansChanged(); } });
+    var pair = add("span", "plan-btns", ""); // keeps the two buttons together when the row wraps
+    pair.appendChild(edit); pair.appendChild(del);
+    Array.prototype.forEach.call(li.querySelectorAll("button"), function (b) { b.type = "button"; });
+    return li;
+  }
+
+  function renderPlans() {
+    var todo = plansTodo();
+    document.getElementById("planBadge").textContent = String(todo.length);
+    if (state.tab !== "calendar") return;
+
+    var y = planView.getFullYear(), mo = planView.getMonth(), today = todayISO(), grid = document.getElementById("planGrid");
+    document.getElementById("planMonth").textContent = planView.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+    grid.innerHTML = "";
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(function (n) {
+      var el = document.createElement("span"); el.className = "cal-dow"; el.textContent = n; grid.appendChild(el);
+    });
+    for (var n = 1, last = new Date(y, mo + 1, 0).getDate(); n <= last; n++) {
+      var date = new Date(y, mo, n), iso = isoOf(date), b = document.createElement("button");
+      var items = plansOn(iso);
+      b.type = "button"; b.dataset.iso = iso;
+      b.className = "plan-day" + (iso === today ? " today" : iso < today ? " past" : "");
+      b.setAttribute("aria-label", date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) +
+        (items.length ? ": " + items.map(function (p) { return (p.type === "signup" ? "sign up for " : "volunteer, ") + p.name; }).join("; ") : ", nothing planned"));
+      if (n === 1) b.style.gridColumnStart = date.getDay() + 1;
+      var num = document.createElement("span"); num.className = "plan-num"; num.textContent = n; b.appendChild(num);
+      items.slice(0, 2).forEach(function (p) {
+        var chip = document.createElement("span");
+        chip.className = "plan-chip " + p.type + (p.done ? " done" : "");
+        chip.textContent = p.name;
+        b.appendChild(chip);
+      });
+      if (items.length > 2) { var more = document.createElement("span"); more.className = "plan-more"; more.textContent = "+" + (items.length - 2) + " more"; b.appendChild(more); }
+      grid.appendChild(b);
+    }
+
+    var list = document.getElementById("planList"), doneList = document.getElementById("planDone");
+    var done = plansDone();
+    list.innerHTML = ""; doneList.innerHTML = "";
+    if (!todo.length) {
+      var empty = document.createElement("li");
+      empty.className = "empty-state";
+      empty.innerHTML = "<strong>Nothing to do yet</strong>Click a day to add when you're volunteering or when you need to sign up.";
+      list.appendChild(empty);
+    }
+    todo.forEach(function (p) { list.appendChild(planRow(p)); });
+    done.forEach(function (p) { doneList.appendChild(planRow(p)); });
+    document.getElementById("planDoneWrap").hidden = !done.length;
+  }
+  document.getElementById("planGrid").addEventListener("click", function (e) {
+    var b = e.target.closest(".plan-day");
+    if (b) openPlan(null, b.dataset.iso);
+  });
+  function shiftPlanMonth(by) { planView = new Date(planView.getFullYear(), planView.getMonth() + by, 1); renderPlans(); }
+  document.getElementById("planPrev").addEventListener("click", function () { shiftPlanMonth(-1); });
+  document.getElementById("planNext").addEventListener("click", function () { shiftPlanMonth(1); });
 
   function doSearch() {
     var zip = zipInput.value.trim();
@@ -2822,6 +3320,7 @@
     favCountBadge.textContent = String(state.favorites.size);
     renderProgress();
     updateFilterButtons();
+    renderPlans();
 
     // ---- Browse tab ----
     var noFilters = !state.selectedCats.size && !state.keyword && state.minAge === "" && !state.orgType && !state.dates.size && !state.search;
@@ -2952,8 +3451,9 @@
     }
   }
 
-  // A link ending in #hours, #faq or #about opens that section directly.
+  // A link ending in #hours, #faq or #about opens that section directly (#calendar too).
   if (location.hash === "#hours") setTab("progress");
+  else if (location.hash === "#calendar") setTab("calendar");
   else if (location.hash === "#faq") setTab("faq");
   else if (location.hash === "#about") setTab("about");
   else render();
@@ -2981,7 +3481,14 @@
   var rating = 0;
 
   function alreadyRated() { try { return localStorage.getItem(RATED_KEY) === "1"; } catch (e) { return false; } }
-  function showThanks() { formEl.hidden = true; thanks.hidden = false; }
+  // The thank-you replaces the form in the pop-up and the button on the card.
+  function showThanks() {
+    formEl.hidden = true;
+    document.getElementById("rateThanks").hidden = false;
+    document.getElementById("feedbackPrompt").hidden = true;
+    thanks.hidden = false;
+  }
+  document.getElementById("rateOpen").addEventListener("click", function () { document.getElementById("rateDialog").showModal(); });
   if (alreadyRated()) { showThanks(); return; }
 
   var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z"/></svg>';
