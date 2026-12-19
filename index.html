@@ -184,53 +184,37 @@
   }
   .zip-field input::placeholder { color: var(--ink-mute); }
 
-  .radius-select, .age-select {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--surface-2);
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 0.7rem 2.1rem 0.7rem 2.6rem;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a5064' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.85rem center;
-    cursor: pointer;
-  }
-  :root[data-theme="dark"] .radius-select, :root[data-theme="dark"] .age-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c3c2b7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .radius-select, :root:not([data-theme="light"]) .age-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c3c2b7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    }
-  }
-  .select-wrap { position: relative; display: flex; align-items: center; }
-  .age-input {
-    width: 9.5rem;
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    border-radius: 10px;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 0.92rem;
-    font-weight: 600;
-    padding: 0.7rem 0.9rem 0.7rem 2.6rem;
-    color: var(--ink);
-    outline: none;
-  }
-  .dates-btn {
-    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1rem;
-    background: var(--surface); color: var(--ink); cursor: pointer;
+  .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .filter-btn {
+    display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0.6rem 2.3rem 0.6rem 1rem;
+    position: relative; background: var(--surface); color: var(--ink); cursor: pointer; text-align: left;
     border: 1.5px solid var(--border); border-radius: 10px;
     font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.92rem; font-weight: 600;
   }
-  .dates-btn svg { width: 17px; height: 17px; color: var(--ink-mute); }
-  .dates-btn:hover { border-color: var(--gold); }
-  .dates-btn.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
-  .dates-btn.on svg { color: var(--gold-ink); }
-  .dates-btn:focus-visible, .cal-day:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .filter-btn svg { width: 17px; height: 17px; flex: none; color: var(--ink-mute); }
+  .filter-btn::after {
+    content: ""; position: absolute; right: 1rem; top: 50%; width: 7px; height: 7px; margin-top: -6px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+  }
+  .filter-btn:hover { border-color: var(--gold); }
+  .filter-btn.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
+  .filter-btn.on svg { color: var(--gold-ink); }
+  .distance-btn:not(.on) { background: var(--surface-2); }
+  .choice-list { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.8rem; }
+  .choice {
+    display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0.6rem 1rem;
+    background: none; color: var(--ink); cursor: pointer; text-align: left;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.98rem; font-weight: 600;
+  }
+  .choice:hover { border-color: var(--gold); }
+  .choice[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-ink); }
+  .choice[aria-pressed="true"]::after { content: "\2713"; font-weight: 800; }
+  .cal .pill-row { margin-top: 0.8rem; }
+  .cal .goal-field { margin: 1rem 0 0.4rem; }
+  .filter-btn:focus-visible, .choice:focus-visible, .cal-day:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
   .cal {
-    width: min(370px, calc(100vw - 2rem)); padding: 1.4rem; border: none; border-radius: 18px;
+    width: min(370px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow-y: auto; padding: 1.4rem; border: none; border-radius: 18px;
     background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px var(--shadow);
   }
   .cal::backdrop { background: rgba(10, 14, 26, 0.5); }
@@ -250,15 +234,6 @@
   .cal-day:disabled { color: var(--ink-mute); opacity: 0.4; cursor: default; font-weight: 500; }
   .cal-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; }
 
-  .org-type-select {
-    appearance: none; height: 100%; cursor: pointer;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888fa6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 0.8rem center;
-    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.92rem; font-weight: 600;
-    padding: 0.7rem 2.2rem 0.7rem 2.6rem; color: var(--ink);
-  }
-  .age-input::placeholder { color: var(--ink-mute); font-weight: 500; }
-  .select-wrap svg.leading { position: absolute; left: 0.85rem; width: 16px; height: 16px; color: var(--ink-mute); pointer-events: none; }
 
   .btn-search {
     display: inline-flex; align-items: center; gap: 0.5rem;
@@ -901,6 +876,38 @@
     </button>
   </div>
 
+  <dialog class="cal" id="distanceDialog" aria-labelledby="distanceTitle">
+    <h2 class="cal-title" id="distanceTitle">How far will you go?</h2>
+    <p class="cal-sub">Enter your ZIP code to sort by distance.</p>
+    <div class="choice-list" id="distanceChoices"></div>
+  </dialog>
+
+  <dialog class="cal" id="orgDialog" aria-labelledby="orgTitle">
+    <h2 class="cal-title" id="orgTitle">Who runs it?</h2>
+    <p class="cal-sub">Pick a kind of organization.</p>
+    <div class="choice-list" id="orgChoices"></div>
+  </dialog>
+
+  <dialog class="cal" id="typeDialog" aria-labelledby="typeTitle">
+    <h2 class="cal-title" id="typeTitle">What do you want to help with?</h2>
+    <p class="cal-sub">Pick one or more.</p>
+    <div class="pill-row" id="pillRow"></div>
+    <div class="cal-foot">
+      <button type="button" class="clear-link" id="typeClear">Clear types</button>
+      <button type="button" class="btn-search" data-close>Done</button>
+    </div>
+  </dialog>
+
+  <dialog class="cal" id="ageDialog" aria-labelledby="ageTitle">
+    <h2 class="cal-title" id="ageTitle">How old are you?</h2>
+    <p class="cal-sub">We'll hide opportunities you're too young for.</p>
+    <label class="goal-field" for="ageInput"><input id="ageInput" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="0"> years old</label>
+    <div class="cal-foot">
+      <button type="button" class="clear-link" id="ageClear">Clear age</button>
+      <button type="button" class="btn-search" data-close>Done</button>
+    </div>
+  </dialog>
+
   <dialog class="cal" id="calDialog" aria-labelledby="calTitle">
     <h2 class="cal-title" id="calTitle">When can you volunteer?</h2>
     <p class="cal-sub">Pick one or more dates.</p>
@@ -912,7 +919,7 @@
     <div class="cal-grid" id="calGrid"></div>
     <div class="cal-foot">
       <button type="button" class="clear-link" id="calClear">Clear dates</button>
-      <button type="button" class="btn-search" id="calDone">Done</button>
+      <button type="button" class="btn-search" data-close>Done</button>
     </div>
   </dialog>
 
@@ -962,9 +969,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <input id="zipInput" type="text" inputmode="numeric" maxlength="5" placeholder="Enter ZIP code, e.g. 21044" aria-label="ZIP code">
       </div>
-      <div class="select-wrap">
-        <svg class="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16H3.8a.8.8 0 0 1-.8-.8v-2.7a1 1 0 0 1 .7-1L6 11l2.4-3.2A2 2 0 0 1 10 7h4.3a2 2 0 0 1 1.5.7L18.5 11l1.8.4a1 1 0 0 1 .7 1v2.8a.8.8 0 0 1-.8.8H19"/><path d="M6 11h12.5"/><path d="M12 7v4"/><path d="M9 16h6"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg>
-        <select id="radiusSelect" class="radius-select" aria-label="Search radius">
+      <button class="filter-btn distance-btn" id="distanceBtn" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16H3.8a.8.8 0 0 1-.8-.8v-2.7a1 1 0 0 1 .7-1L6 11l2.4-3.2A2 2 0 0 1 10 7h4.3a2 2 0 0 1 1.5.7L18.5 11l1.8.4a1 1 0 0 1 .7 1v2.8a.8.8 0 0 1-.8.8H19"/><path d="M6 11h12.5"/><path d="M12 7v4"/><path d="M9 16h6"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg>
+        <span id="distanceLabel">Within 25 mi</span>
+      </button>
+      <select id="radiusSelect" hidden>
           <option value="virtual">At home</option>
           <option value="5">Within 5 mi</option>
           <option value="10">Within 10 mi</option>
@@ -973,7 +982,6 @@
           <option value="100">Within 100 mi</option>
           <option value="99999">Any distance</option>
         </select>
-      </div>
       <button class="btn-search" id="searchBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         Search
@@ -992,23 +1000,6 @@
           Ask AI
         </button>
       </div>
-      <div class="select-wrap">
-        <svg class="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-3a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3"/><circle cx="12" cy="7" r="4"/></svg>
-        <input id="ageInput" class="age-input" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="Your age" aria-label="Your age — shows only opportunities you're old enough for">
-      </div>
-      <div class="select-wrap">
-        <svg class="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="9" height="18" rx="1"/><path d="M13 8h6v13h-6M7 7h1M7 11h1M7 15h1"/></svg>
-        <select id="orgTypeSelect" class="org-type-select" aria-label="Organization type">
-          <option value="">Any organization</option>
-          <option value="nonprofit">Nonprofit</option>
-          <option value="forprofit">For-profit</option>
-          <option value="government">Government</option>
-        </select>
-      </div>
-      <button class="dates-btn" id="datesBtn" type="button" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-        <span id="datesLabel">Pick dates</span>
-      </button>
     </div>
     <div class="understood" id="searchUnderstood" hidden></div>
     <p class="ai-status" id="aiStatus" hidden></p>
@@ -1016,10 +1007,21 @@
 
   <div class="filters">
     <div class="filters-label">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-      Filter by type
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      Filters
     </div>
-    <div class="pill-row" id="pillRow"></div>
+    <div class="filter-row">
+      <button class="filter-btn" id="typeBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2a2 2 0 0 1 1.4.6l6.4 6.4a2 2 0 0 1 0 2.8l-6.7 6.7a2 2 0 0 1-2.8 0l-6.4-6.4a2 2 0 0 1-.6-1.4Z"/><circle cx="8" cy="8" r="1.2"/></svg><span id="typeLabel">Type</span></button>
+      <button class="filter-btn" id="ageBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-3a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v3"/><circle cx="12" cy="7" r="4"/></svg><span id="ageLabel">Your age</span></button>
+      <button class="filter-btn" id="orgBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="9" height="18" rx="1"/><path d="M13 8h6v13h-6M7 7h1M7 11h1M7 15h1"/></svg><span id="orgLabel">Organization</span></button>
+      <button class="filter-btn" id="datesBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="datesLabel">Dates</span></button>
+    </div>
+    <select id="orgTypeSelect" hidden>
+          <option value="">Any organization</option>
+          <option value="nonprofit">Nonprofit</option>
+          <option value="forprofit">For-profit</option>
+          <option value="government">Government</option>
+        </select>
   </div>
 
   <p class="status-line" id="statusLine"></p>
@@ -1119,11 +1121,11 @@
         </details>
         <details class="faq-item">
           <summary>How old do I have to be?</summary>
-          <div class="faq-answer"><p>It depends on the opportunity. Type your age into the <strong>Your age</strong> box to hide ones you're too young for. If a card says to check the age requirement, ask the organization before you sign up.</p></div>
+          <div class="faq-answer"><p>It depends on the opportunity. Use the <strong>Your age</strong> filter to hide ones you're too young for. If a card says to check the age requirement, ask the organization before you sign up.</p></div>
         </details>
         <details class="faq-item">
           <summary>Can I volunteer from home?</summary>
-          <div class="faq-answer"><p>Yes. Choose <strong>At home</strong> in the distance dropdown to see virtual opportunities. You don't need a ZIP code for those.</p></div>
+          <div class="faq-answer"><p>Yes. Choose <strong>At home</strong> in the distance filter to see virtual opportunities. You don't need a ZIP code for those.</p></div>
         </details>
         <details class="faq-item">
           <summary>Are the hours I log official?</summary>
@@ -1868,11 +1870,62 @@
     render();
   });
   document.getElementById("calClear").addEventListener("click", function () { state.dates.clear(); renderCalendar(); render(); });
-  document.getElementById("calDone").addEventListener("click", function () { calDialog.close(); });
-  calDialog.addEventListener("click", function (e) {
-    var c = calDialog.getBoundingClientRect();
-    if (e.target === calDialog && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom)) calDialog.close();
+
+  // ---------------- filter pop-ups ----------------
+  // Every pop-up closes on Esc, its Done button, or a click outside it.
+  Array.prototype.forEach.call(document.querySelectorAll("dialog.cal"), function (dlg) {
+    dlg.addEventListener("click", function (e) {
+      var c = dlg.getBoundingClientRect();
+      var outside = e.target === dlg && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom);
+      if (outside || e.target.closest("[data-close]")) dlg.close();
+    });
   });
+  // Pick-one pop-ups list the options of a hidden <select>, which holds the value.
+  function choicePopup(name, select) {
+    var dlg = document.getElementById(name + "Dialog"), list = document.getElementById(name + "Choices");
+    document.getElementById(name + "Btn").addEventListener("click", function () {
+      list.innerHTML = "";
+      Array.prototype.forEach.call(select.options, function (opt) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "choice"; b.textContent = opt.textContent;
+        b.setAttribute("aria-pressed", opt.selected ? "true" : "false");
+        b.autofocus = opt.selected;
+        b.addEventListener("click", function () {
+          select.value = opt.value;
+          select.dispatchEvent(new Event("change"));
+          dlg.close();
+        });
+        list.appendChild(b);
+      });
+      dlg.showModal();
+    });
+  }
+  choicePopup("distance", radiusSelect);
+  choicePopup("org", orgTypeSelect);
+  document.getElementById("typeBtn").addEventListener("click", function () { document.getElementById("typeDialog").showModal(); });
+  document.getElementById("typeClear").addEventListener("click", function () { clearTypes(); render(); });
+  document.getElementById("ageBtn").addEventListener("click", function () { document.getElementById("ageDialog").showModal(); ageInput.select(); });
+  document.getElementById("ageClear").addEventListener("click", function () { ageInput.value = ""; state.minAge = ""; render(); ageInput.focus(); });
+  ageInput.addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("ageDialog").close(); });
+
+  function clearTypes() {
+    state.selectedCats.clear();
+    Array.prototype.forEach.call(pillRow.querySelectorAll(".pill"), function (b) { b.setAttribute("aria-pressed", "false"); });
+  }
+
+  // Each filter button shows what's picked, and turns blue while it's in use.
+  function updateFilterButtons() {
+    function set(name, on, text) {
+      document.getElementById(name + "Label").textContent = text;
+      document.getElementById(name + "Btn").classList.toggle("on", on);
+    }
+    var cats = Array.from(state.selectedCats), dates = Array.from(state.dates).sort();
+    set("distance", state.radius !== 25, radiusSelect.selectedOptions[0].textContent);
+    set("type", cats.length > 0, !cats.length ? "Type" : cats.length === 1 ? CAT_BY_KEY[cats[0]].label : cats.length + " types");
+    set("age", state.minAge !== "", state.minAge !== "" ? "Age " + state.minAge : "Your age");
+    set("org", !!state.orgType, state.orgType ? orgTypeSelect.selectedOptions[0].textContent : "Organization");
+    set("dates", dates.length > 0, !dates.length ? "Dates" : dates.length === 1 ? shortDate(dates[0]) : dates.length + " dates");
+  }
 
   // ---------------- sidebar menu ----------------
   var sideMenu = document.getElementById("sideMenu");
@@ -2406,8 +2459,7 @@
     zipError.classList.remove("show");
     state.radius = 25;
     radiusSelect.value = "25";
-    state.selectedCats.clear();
-    Array.prototype.forEach.call(pillRow.querySelectorAll(".pill"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    clearTypes();
     if (aiCtl) { aiCtl.abort(); aiCtl = null; aiBtn.disabled = false; }
     setAiStatus("");
     state.ai = null;
@@ -2769,6 +2821,7 @@
   function render() {
     favCountBadge.textContent = String(state.favorites.size);
     renderProgress();
+    updateFilterButtons();
 
     // ---- Browse tab ----
     var noFilters = !state.selectedCats.size && !state.keyword && state.minAge === "" && !state.orgType && !state.dates.size && !state.search;
@@ -2828,8 +2881,6 @@
     // Dates: listings that are open on a picked date come first, then the ones worth asking about.
     var dateReasons = null, dateNote = "";
     var picked = Array.from(state.dates).sort();
-    document.getElementById("datesLabel").textContent = !picked.length ? "Pick dates" : picked.length === 1 ? shortDate(picked[0]) : picked.length + " dates";
-    datesBtn.classList.toggle("on", picked.length > 0);
     if (picked.length) {
       dateReasons = {};
       var sure = [], ask = [];
