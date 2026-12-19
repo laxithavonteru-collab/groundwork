@@ -284,25 +284,60 @@
   }
   .pill:hover:not([aria-pressed="true"]) { border-color: var(--gold); }
 
-  /* ---------- Tabs ---------- */
-  .tabs {
-    display: flex; gap: 1.85rem;
-    border-bottom: 1.5px solid var(--border);
-    margin-top: 2.1rem;
+  /* ---------- Menu button + slide-in sidebar ---------- */
+  .menu-anchor { position: sticky; top: 1rem; z-index: 30; height: 0; display: flex; justify-content: flex-end; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem; height: 50px; padding: 0 1.35rem;
+    background: var(--btn-ink); color: var(--btn-ink-text);
+    border: none; border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(28, 178, 214, 0.45);
+    font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.05rem;
+    cursor: pointer;
   }
+  .menu-btn svg { width: 22px; height: 22px; stroke-width: 2.6; }
+  .menu-btn:hover { filter: brightness(0.93); }
+  /* Phones: icon only, so the button doesn't cover the "Groundwork" title. */
+  @media (max-width: 520px) {
+    .menu-label { display: none; }
+    .menu-btn { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  }
+  @media (max-width: 370px) { .wrap .brand-name { font-size: 1.85rem; } }
+  .menu-btn:focus-visible, .side-close:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+
+  .side-menu {
+    position: fixed; inset: 0 0 0 auto; margin: 0;
+    width: min(320px, 86vw); height: 100%; max-width: none; max-height: none;
+    padding: 1.25rem 1rem; border: none;
+    background: var(--surface); color: var(--ink);
+    box-shadow: -18px 0 50px var(--shadow);
+  }
+  .side-menu[open] { animation: side-in 0.24s cubic-bezier(.2,.8,.2,1); }
+  .side-menu::backdrop { background: rgba(10, 14, 26, 0.5); }
+  @keyframes side-in { from { transform: translateX(100%); } to { transform: none; } }
+  .side-top { display: flex; align-items: center; justify-content: space-between; padding: 0 0.25rem 0 0.85rem; margin-bottom: 1rem; }
+  .side-title { font-weight: 800; font-size: 1.25rem; }
+  .side-close {
+    width: 44px; height: 44px; border: none; border-radius: 10px; background: none; color: var(--ink-mute);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .side-close svg { width: 22px; height: 22px; }
+  .side-close:hover { background: var(--surface-2); color: var(--ink); }
+  .side-nav { display: flex; flex-direction: column; gap: 0.3rem; }
   .tab-btn {
-    background: none; border: none; cursor: pointer;
-    padding: 0.8rem 0.05rem;
-    margin-bottom: -1.5px;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--ink-mute);
-    border-bottom: 2px solid transparent;
-    display: flex; align-items: center; gap: 0.4rem;
+    display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 48px; padding: 0.7rem 0.85rem;
+    background: none; border: none; border-radius: 12px; cursor: pointer; text-align: left;
+    font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink-soft);
   }
-  .tab-btn[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+  .tab-btn svg { width: 20px; height: 20px; flex: none; }
+  .tab-btn:hover { background: var(--surface-2); }
+  .tab-btn[aria-current="page"] { background: var(--gold-soft); color: var(--gold-ink); }
   .tab-btn:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .tab-btn .tab-count { margin-left: auto; }
+  .section-title {
+    margin: 2rem 0 0; padding-bottom: 0.75rem; border-bottom: 1.5px solid var(--border);
+    font-weight: 700; font-size: 1.25rem; scroll-margin-top: 1.25rem; outline: none;
+  }
+  .section-title[hidden] { display: none; }
   .tab-count {
     font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 0.72rem;
@@ -313,7 +348,7 @@
     border-radius: 999px;
     padding: 0.1rem 0.5rem;
   }
-  .tab-btn[aria-selected="true"] .tab-count { color: var(--gold-ink); background: var(--gold-soft); border-color: var(--gold-soft-border); }
+  .tab-btn[aria-current="page"] .tab-count { color: var(--gold-ink); background: var(--gold-soft); border-color: var(--gold-soft-border); }
 
   #browsePanel, #favoritesPanel, #progressPanel, #aboutPanel { margin-top: 1.5rem; }
 
@@ -463,7 +498,6 @@
     .log-item { flex-wrap: wrap; }
     .log-item .log-org { flex-basis: 100%; }
   }
-  .tabs { flex-wrap: wrap; column-gap: 1.85rem; row-gap: 0; }
 
   #recSection { margin-top: 3rem; }
   .rec-heading {
@@ -762,6 +796,26 @@
 
 <div class="wrap">
 
+  <div class="menu-anchor">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="sideMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="menu-label">Menu</span>
+    </button>
+  </div>
+
+  <dialog class="side-menu" id="sideMenu" aria-label="Menu">
+    <div class="side-top">
+      <span class="side-title">Menu</span>
+      <button class="side-close" id="menuClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="side-nav" aria-label="Sections">
+      <button class="tab-btn" id="tabBrowse" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Browse opportunities</button>
+      <button class="tab-btn" id="tabFavorites" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.7 8.4 2.3 5 6 5c2 0 3.6 1.3 6 4 2.4-2.7 4-4 6-4 3.7 0 5.3 3.4 3.5 7-2.5 4.5-9.5 9-9.5 9Z"/></svg>My favorites <span class="tab-count" id="favCountBadge">0</span></button>
+      <button class="tab-btn" id="tabProgress" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>My hours <span class="tab-count" id="hoursBadge">0 hrs</span></button>
+      <button class="tab-btn" id="tabAbout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c.4-3.4 2.7-5.5 5.5-5.5s5.1 2.1 5.5 5.5M14.5 20c.3-2.7 2-4.5 4.2-4.5"/></svg>About Us</button>
+    </nav>
+  </dialog>
+
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"></span>
     <span class="brand-name">Groundwork</span>
@@ -773,12 +827,7 @@
     <p>Browse 200 real volunteer opportunities across Maryland. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal.</p>
   </div>
 
-  <div class="tabs" role="tablist">
-    <button class="tab-btn" id="tabBrowse" role="tab" type="button" aria-selected="true">Browse opportunities</button>
-    <button class="tab-btn" id="tabFavorites" role="tab" type="button" aria-selected="false">My favorites <span class="tab-count" id="favCountBadge">0</span></button>
-    <button class="tab-btn" id="tabProgress" role="tab" type="button" aria-selected="false">My hours <span class="tab-count" id="hoursBadge">0 hrs</span></button>
-    <button class="tab-btn" id="tabAbout" role="tab" type="button" aria-selected="false">About Us</button>
-  </div>
+  <h2 class="section-title" id="sectionTitle" tabindex="-1">Browse opportunities</h2>
 
   <div id="browsePanel">
   <div class="search-card">
@@ -1520,22 +1569,40 @@
     state.minAge = ageInput.value !== "" && Number.isInteger(age) && age >= 1 && age <= 120 ? String(age) : "";
     render();
   });
+  // ---------------- sidebar menu ----------------
+  var sideMenu = document.getElementById("sideMenu");
+  var sectionTitle = document.getElementById("sectionTitle");
+  var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, about: tabAbout };
+  var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours" };
+  document.getElementById("menuBtn").addEventListener("click", function () { sideMenu.showModal(); });
+  document.getElementById("menuClose").addEventListener("click", function () { sideMenu.close(); });
+  // A click on the dimmed page lands on the dialog itself, outside its box.
+  sideMenu.addEventListener("click", function (e) {
+    if (e.target === sideMenu && e.clientX < sideMenu.getBoundingClientRect().left) sideMenu.close();
+  });
+  Object.keys(NAV_BUTTONS).forEach(function (tab) {
+    NAV_BUTTONS[tab].addEventListener("click", function () {
+      sideMenu.close();
+      setTab(tab);
+      // Picked from further down the page? Bring the new section into view.
+      var top = tab === "about" ? aboutPanel : sectionTitle;
+      if (top.getBoundingClientRect().top < 0) top.scrollIntoView();
+    });
+  });
+
   function setTab(tab) {
     state.tab = tab;
-    tabBrowse.setAttribute("aria-selected", tab === "browse" ? "true" : "false");
-    tabFavorites.setAttribute("aria-selected", tab === "favorites" ? "true" : "false");
-    tabProgress.setAttribute("aria-selected", tab === "progress" ? "true" : "false");
-    tabAbout.setAttribute("aria-selected", tab === "about" ? "true" : "false");
+    var current = NAV_BUTTONS[tab];
+    Object.keys(NAV_BUTTONS).forEach(function (k) { NAV_BUTTONS[k].removeAttribute("aria-current"); });
+    current.setAttribute("aria-current", "page");
+    sectionTitle.textContent = SECTION_TITLES[tab];
+    sectionTitle.hidden = tab === "about"; // About Us has its own heading
     browsePanel.hidden = tab !== "browse";
     favoritesPanel.hidden = tab !== "favorites";
     progressPanel.hidden = tab !== "progress";
     aboutPanel.hidden = tab !== "about";
     render();
   }
-  tabBrowse.addEventListener("click", function () { setTab("browse"); });
-  tabFavorites.addEventListener("click", function () { setTab("favorites"); });
-  tabProgress.addEventListener("click", function () { setTab("progress"); });
-  tabAbout.addEventListener("click", function () { setTab("about"); });
 
   // ---------------- hours tracker ----------------
   var progressPanel = document.getElementById("progressPanel");
