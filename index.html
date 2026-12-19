@@ -212,6 +212,18 @@
   .choice[aria-pressed="true"]::after { content: "\2713"; font-weight: 800; }
   .cal .pill-row { margin-top: 0.8rem; }
   .cal .goal-field { margin: 1rem 0 0.4rem; }
+  .goal-count { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0 0; padding: 0; border: none; }
+  .goal-count[hidden] { display: none; }
+  .goal-count legend { padding: 0; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.92rem; color: var(--ink-soft); }
+  .goal-count label {
+    display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.8rem; cursor: pointer;
+    border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.92rem; font-weight: 600;
+  }
+  .goal-count label:has(:checked) { background: var(--gold-soft); border-color: var(--gold); }
+  .goal-count input { accent-color: var(--gold); flex: none; }
+  .goal-count small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-soft); }
+  .goal-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .goal-actions [hidden] { display: none; }
   .filter-btn:focus-visible, .choice:focus-visible, .cal-day:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
   .cal {
     width: min(370px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow-y: auto; padding: 1.4rem; border: none; border-radius: 18px;
@@ -970,9 +982,14 @@
   <dialog class="cal" id="goalDialog" aria-labelledby="goalTitle">
     <form id="goalForm" novalidate>
       <h2 class="cal-title" id="goalTitle">Set your volunteering goal</h2>
-      <p class="cal-sub">How many hours do you want to volunteer? You can change this any time.</p>
+      <p class="cal-sub" id="goalSub"></p>
       <label class="goal-field" for="goalInput"><input id="goalInput" type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="0" aria-describedby="goalError"> hours</label>
-      <p class="log-error" id="goalError">Enter a goal between 1 and 10,000 hours.</p>
+      <fieldset class="goal-count" id="goalCount" hidden>
+        <legend>Count from</legend>
+        <label><input type="radio" name="goalFrom" value="zero" checked> <span>Start from 0<small>Your past hours stay in your log.</small></span></label>
+        <label><input type="radio" name="goalFrom" value="keep"> <span><span id="goalKeepText"></span><small>Pick a higher total to reach.</small></span></label>
+      </fieldset>
+      <p class="log-error" id="goalError"></p>
       <div class="cal-foot">
         <button type="button" class="clear-link" data-close>Cancel</button>
         <button type="submit" class="btn-search">Save goal</button>
@@ -1266,7 +1283,10 @@
         <div class="progress-fill" id="hoursFill"></div>
       </div>
       <p class="progress-msg" id="hoursMsg"></p>
-      <button class="btn-search" id="logOpen" type="button" aria-haspopup="dialog">Log hours</button>
+      <div class="goal-actions">
+        <button class="btn-search" id="goalNew" type="button" aria-haspopup="dialog" hidden>Choose a new goal</button>
+        <button class="btn-search" id="logOpen" type="button" aria-haspopup="dialog">Log hours</button>
+      </div>
     </div>
 
     <h2 class="log-heading">Logged hours</h2>
@@ -2479,25 +2499,47 @@
   goalForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var n = Math.round(Number(goalInput.value) * 100) / 100;
-    if (!validGoal(n)) { goalError.classList.add("show"); goalInput.focus(); return; }
+    var total = goalHours(), fresh = choosingNew && goalForm.elements.goalFrom.value === "zero";
+    var problem = !validGoal(n) ? "Enter a goal between 1 and 10,000 hours." :
+      choosingNew && !fresh && n <= total ? "You already have " + fmtHours(total) + " hours, so pick a goal higher than that." : "";
+    goalError.textContent = problem;
+    if (problem) { goalError.classList.add("show"); goalInput.focus(); return; }
     goalError.classList.remove("show");
+    if (fresh) { // finished hours stay in the log but don't count toward the new goal
+      state.hoursLog.forEach(function (entry) { entry.past = true; });
+      saveHours(state.hoursLog);
+    }
     state.hoursGoal = n;
     saveGoal(n);
     goalDialog.close();
     render();
   });
+  function sumHours(list) { return Math.round(list.reduce(function (sum, e) { return sum + e.hours; }, 0) * 100) / 100; }
+  // Hours that count toward the current goal; entries from a finished goal are marked `past`.
+  function goalHours() { return sumHours(state.hoursLog.filter(function (e) { return !e.past; })); }
+  function goalReached() { return !!state.hoursGoal && goalHours() >= state.hoursGoal; }
+
+  var choosingNew = false; // picking the next goal after reaching one
   function openGoal() {
-    document.getElementById("goalTitle").textContent = state.hoursGoal ? "Change your volunteering goal" : "Set your volunteering goal";
-    goalInput.value = state.hoursGoal ? String(state.hoursGoal) : "";
+    choosingNew = goalReached();
+    document.getElementById("goalTitle").textContent = choosingNew ? "Choose a new goal" : state.hoursGoal ? "Change your volunteering goal" : "Set your volunteering goal";
+    document.getElementById("goalSub").textContent = choosingNew
+      ? "You reached your " + fmtHours(state.hoursGoal) + "-hour goal! How many hours do you want to aim for next?"
+      : "How many hours do you want to volunteer? You can change this any time.";
+    document.getElementById("goalCount").hidden = !choosingNew;
+    document.getElementById("goalKeepText").textContent = "Keep counting from " + fmtHours(goalHours());
+    goalForm.elements.goalFrom.value = "zero";
+    goalInput.value = state.hoursGoal && !choosingNew ? String(state.hoursGoal) : "";
     goalError.classList.remove("show");
     goalDialog.showModal();
     goalInput.select();
   }
   document.getElementById("goalOpen").addEventListener("click", openGoal);
   document.getElementById("goalEdit").addEventListener("click", openGoal);
+  document.getElementById("goalNew").addEventListener("click", openGoal);
 
   function renderProgress() {
-    var total = Math.round(state.hoursLog.reduce(function (sum, e) { return sum + e.hours; }, 0) * 100) / 100;
+    var total = goalHours();
     var goal = state.hoursGoal;
 
     hoursBadge.textContent = goal ? fmtHours(total) + " / " + fmtHours(goal) : fmtHours(total) + (total === 1 ? " hr" : " hrs");
@@ -2511,10 +2553,10 @@
   }
 
   // "28 more hours to reach your goal" on every section; clicking it opens My hours, or the
-  // goal pop-up when there's no goal yet.
+  // goal pop-up when there's no goal yet or the goal has been reached.
   var goalStrip = document.getElementById("goalStrip");
   goalStrip.addEventListener("click", function () {
-    if (!state.hoursGoal) { openGoal(); return; }
+    if (!state.hoursGoal || goalReached()) { openGoal(); return; }
     setTab("progress");
     sectionTitle.focus();
   });
@@ -2524,7 +2566,7 @@
     document.getElementById("goalStripText").innerHTML = !goal
       ? "<strong>Set a goal</strong> to see how close you are."
       : left === 0
-        ? "<strong>You reached your goal!</strong>"
+        ? "<strong>You reached your goal!</strong> Choose a new one \u2192"
         : "<strong>" + fmtHours(left) + " more " + (left === 1 ? "hour" : "hours") + "</strong> to reach your goal";
     document.getElementById("goalStripCount").textContent = goal ? fmtHours(total) + " / " + fmtHours(goal) + " hrs" : "Start →";
     document.getElementById("goalStripTrack").hidden = !goal;
@@ -2544,9 +2586,13 @@
     var bar = document.getElementById("hoursBar");
     bar.setAttribute("aria-valuemax", String(goal));
     bar.setAttribute("aria-valuenow", String(Math.min(total, goal)));
-    document.getElementById("hoursMsg").innerHTML = remaining === 0
-      ? "<strong>You reached your goal!</strong> Keep logging, or set a new goal to aim for."
-      : "<strong>" + fmtHours(remaining) + " more " + (remaining === 1 ? "hour" : "hours") + "</strong> to reach your goal.";
+    document.getElementById("goalNew").hidden = remaining > 0;
+    document.getElementById("goalEdit").hidden = remaining === 0; // "Choose a new goal" takes its place
+    var all = sumHours(state.hoursLog);
+    document.getElementById("hoursMsg").innerHTML = (remaining === 0
+      ? "<strong>You reached your goal!</strong> Choose a new one, or keep logging."
+      : "<strong>" + fmtHours(remaining) + " more " + (remaining === 1 ? "hour" : "hours") + "</strong> to reach your goal.") +
+      (all > total ? " You've volunteered " + fmtHours(all) + (all === 1 ? " hour" : " hours") + " in all." : "");
   }
 
   function renderHoursLog() {
@@ -2563,6 +2609,7 @@
       li.className = "log-item";
       var org = document.createElement("span"); org.className = "log-org"; org.textContent = entry.org;
       if (entry.title) { var tt = document.createElement("span"); tt.className = "log-title"; tt.textContent = entry.title; org.appendChild(tt); }
+      if (entry.past) { var pt = document.createElement("span"); pt.className = "log-title"; pt.textContent = "Counted toward an earlier goal"; org.appendChild(pt); }
       var date = document.createElement("span"); date.className = "log-date";
       var parts = (entry.date || "").split("-");
       date.textContent = parts.length === 3 ? new Date(+parts[0], +parts[1] - 1, +parts[2]).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
