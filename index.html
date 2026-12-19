@@ -698,13 +698,17 @@
   .goal-strip-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--gold-ink)); }
   .goal-strip-fill.done { background: linear-gradient(90deg, #22b394, #0e8f76); }
 
-  .hero .disclaimer {
-    margin: 1.1rem 0 0; max-width: 46rem; padding: 0.85rem 1.1rem;
-    background: var(--gold-soft); border: 1px solid var(--gold-soft-border); border-radius: 12px;
-    font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft);
+  .disclaimer-btn {
+    display: flex; align-items: center; gap: 0.4rem; margin: 0.7rem 0 1.3rem; padding: 0.3rem 0.85rem; cursor: pointer;
+    background: var(--btn-ink); color: var(--btn-ink-text); border: none; border-radius: 9px;
+    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.85rem; font-weight: 700; line-height: 1.5;
   }
-  .disclaimer ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
-  .disclaimer li + li { margin-top: 0.35rem; }
+  .disclaimer-btn svg { width: 17px; height: 17px; flex: none; }
+  .disclaimer-btn:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  #disclaimerDialog { width: min(460px, calc(100vw - 2rem)); }
+  .disclaimer { margin: 0.8rem 0 0; font-size: 0.98rem; line-height: 1.55; color: var(--ink-soft); }
+  .disclaimer ul { margin: 0; padding-left: 1.2rem; }
+  .disclaimer li + li { margin-top: 0.7rem; }
   .disclaimer li::marker { color: var(--gold-ink); }
   .disclaimer strong { color: var(--ink); }
   .insta-link {
@@ -971,12 +975,12 @@
   /* ---------- Raised buttons ----------
      A solid lower edge makes buttons stand up; they lift on hover and press down on click.
      Plain text links and the FAQ questions stay flat. */
-  .btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .fav-btn, .log-edit, .log-del, .tab-btn {
+  .btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .disclaimer-btn, .fav-btn, .log-edit, .log-del, .tab-btn {
     --edge: var(--edge-soft); --glow: 0 8px 16px var(--card-shadow);
     box-shadow: 0 4px 0 var(--edge), var(--glow);
     transition: transform 0.12s, box-shadow 0.12s;
   }
-  .btn-search, .btn-cta, .menu-btn, .pill[aria-pressed="true"] { --edge: var(--edge-blue); }
+  .btn-search, .disclaimer-btn, .btn-cta, .menu-btn, .pill[aria-pressed="true"] { --edge: var(--edge-blue); }
   .menu-btn { --glow: 0 10px 22px rgba(28, 178, 214, 0.45); }
   .filter-btn.on, .choice[aria-pressed="true"], .tab-btn[aria-current="page"] { --edge: var(--gold); }
   .fav-btn, .log-edit, .log-del { --glow: 0 4px 8px rgba(0, 0, 0, 0.14); box-shadow: 0 3px 0 var(--edge), var(--glow); }
@@ -986,11 +990,11 @@
   .pill-row, .filter-row { row-gap: 0.85rem; }
   .log-item { gap: 0.7rem; }
   @media (hover: hover) {
-    :is(.btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .fav-btn, .log-edit, .log-del, .tab-btn):hover {
+    :is(.btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .disclaimer-btn, .fav-btn, .log-edit, .log-del, .tab-btn):hover {
       transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge), var(--glow); opacity: 1;
     }
   }
-  :is(.btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .fav-btn, .log-edit, .log-del, .tab-btn):active {
+  :is(.btn-search, .btn-cta, .menu-btn, .filter-btn, .choice, .pill, .goal-strip, .insta-link, .disclaimer-btn, .fav-btn, .log-edit, .log-del, .tab-btn):active {
     transform: translateY(3px); box-shadow: 0 1px 0 var(--edge);
   }
   :is(.btn-search, .ai-btn):disabled { transform: none; opacity: 0.55; }
@@ -1109,6 +1113,17 @@
     <div class="cal-foot"><button type="button" class="clear-link" data-close>Cancel</button></div>
   </dialog>
 
+  <dialog class="cal" id="disclaimerDialog" aria-labelledby="disclaimerTitle">
+    <h2 class="cal-title" id="disclaimerTitle">Disclaimer</h2>
+    <div class="disclaimer">
+      <ul>
+        <li>Groundwork was originally intended for Maryland's 3rd Congressional District (MD-03), but it does include some opportunities outside of this region.</li>
+        <li>Volunteering and service-learning requirements may vary by county. <strong>Check your county's requirements or talk to your counselor before committing.</strong></li>
+      </ul>
+    </div>
+    <div class="cal-foot"><span></span><button type="button" class="btn-search" data-close>Got it</button></div>
+  </dialog>
+
   <dialog class="cal" id="rateDialog" aria-labelledby="rateTitle">
     <h2 class="cal-title" id="rateTitle">How useful is Groundwork?</h2>
     <div id="feedbackForm">
@@ -1196,19 +1211,12 @@
 
   <div class="hero">
     <h1>Find where your time is needed nearby.</h1>
-    <p>Browse 216 real volunteer opportunities across Maryland and online. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal.</p>
+    <p>Browse 216 real volunteer opportunities across Maryland and online. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal. <button class="disclaimer-btn" id="disclaimerBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6M12 16.8h.01"/></svg>Disclaimer</button></p>
     <button class="goal-strip" id="goalStrip" type="button">
       <span class="goal-strip-text" id="goalStripText"></span>
       <span class="goal-strip-count" id="goalStripCount"></span>
       <span class="goal-strip-track" id="goalStripTrack" aria-hidden="true"><span class="goal-strip-fill" id="goalStripFill"></span></span>
     </button>
-    <div class="disclaimer" id="disclaimer">
-      <strong>Disclaimer:</strong>
-      <ul>
-        <li>Groundwork was originally intended for Maryland's 3rd Congressional District (MD-03), but it does include some opportunities outside of this region.</li>
-        <li>Volunteering and service-learning requirements may vary by county. <strong>Check your county's requirements or talk to your counselor before committing.</strong></li>
-      </ul>
-    </div>
   </div>
 
   <h2 class="section-title" id="sectionTitle" tabindex="-1">Browse opportunities</h2>
@@ -2260,6 +2268,10 @@
   sideMenu.addEventListener("click", function (e) {
     if (e.target === sideMenu && e.clientX < sideMenu.getBoundingClientRect().left) sideMenu.close();
   });
+  // The Disclaimer button in the description opens a pop-up.
+  document.getElementById("disclaimerBtn").addEventListener("click", function () {
+    document.getElementById("disclaimerDialog").showModal();
+  });
   Object.keys(NAV_BUTTONS).forEach(function (tab) {
     NAV_BUTTONS[tab].addEventListener("click", function () {
       sideMenu.close();
@@ -2277,7 +2289,6 @@
     current.setAttribute("aria-current", "page");
     sectionTitle.textContent = SECTION_TITLES[tab];
     sectionTitle.hidden = tab === "about"; // About Us has its own heading
-    document.getElementById("disclaimer").hidden = tab !== "browse"; // landing page only
     browsePanel.hidden = tab !== "browse";
     favoritesPanel.hidden = tab !== "favorites";
     progressPanel.hidden = tab !== "progress";
