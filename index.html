@@ -350,7 +350,8 @@
   }
   .tab-btn[aria-current="page"] .tab-count { color: var(--gold-ink); background: var(--gold-soft); border-color: var(--gold-soft-border); }
 
-  #browsePanel, #favoritesPanel, #progressPanel, #aboutPanel { margin-top: 1.5rem; }
+  #browsePanel, #favoritesPanel, #progressPanel, #faqPanel, #aboutPanel { margin-top: 1.5rem; }
+
 
   /* ---------- Progress tracker ---------- */
   .progress-card {
@@ -522,6 +523,37 @@
     margin-top: 0.9rem;
     display: flex; gap: 0.6rem; flex-wrap: wrap;
   }
+  /* ---------- FAQs ---------- */
+  .faq-group { max-width: 46rem; }
+  .faq-group + .faq-group { margin-top: 2.2rem; }
+  .faq-heading { margin: 0 0 0.8rem; font-size: 1.1rem; font-weight: 700; }
+  .faq-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 4px 14px var(--card-shadow); margin-bottom: 0.6rem;
+  }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1rem 1.2rem; cursor: pointer; list-style: none; border-radius: 14px;
+    font-weight: 700; font-size: 1rem;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: ""; flex: none; width: 9px; height: 9px; margin-top: -4px;
+    border-right: 2.4px solid var(--gold-ink); border-bottom: 2.4px solid var(--gold-ink);
+    transform: rotate(45deg);
+  }
+  .faq-item[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  .faq-item summary:hover { color: var(--gold-ink); }
+  .faq-item summary:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .faq-answer { padding: 0 1.2rem 1.1rem; font-size: 0.98rem; line-height: 1.65; color: var(--ink-soft); }
+  .faq-answer p { margin: 0; }
+  .faq-answer blockquote {
+    margin: 0.7rem 0; padding: 0.8rem 1.1rem; border-radius: 10px;
+    background: var(--gold-soft); color: var(--ink);
+  }
+  .faq-answer a { color: var(--gold-ink); font-weight: 600; }
+  .faq-answer .faq-source { margin-top: 0.6rem; font-size: 0.84rem; }
+
   /* ---------- About tab ---------- */
   .about-hero { margin: 0.5rem 0 1.4rem; }
   .about-title { margin: 0; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.1; }
@@ -538,6 +570,9 @@
     background: var(--gold-soft); border: 1px solid var(--gold-soft-border); border-radius: 12px;
     font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft);
   }
+  .disclaimer ul { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+  .disclaimer li + li { margin-top: 0.35rem; }
+  .disclaimer li::marker { color: var(--gold-ink); }
   .disclaimer strong { color: var(--ink); }
   .insta-link {
     margin-top: 1.1rem;
@@ -819,6 +854,7 @@
       <button class="tab-btn" id="tabBrowse" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Browse opportunities</button>
       <button class="tab-btn" id="tabFavorites" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.7 8.4 2.3 5 6 5c2 0 3.6 1.3 6 4 2.4-2.7 4-4 6-4 3.7 0 5.3 3.4 3.5 7-2.5 4.5-9.5 9-9.5 9Z"/></svg>My favorites <span class="tab-count" id="favCountBadge">0</span></button>
       <button class="tab-btn" id="tabProgress" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>My hours <span class="tab-count" id="hoursBadge">0 hrs</span></button>
+      <button class="tab-btn" id="tabFaq" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 4 2.6c-.8.4-1.3 1-1.3 1.9M12 17h.01"/></svg>FAQs</button>
       <button class="tab-btn" id="tabAbout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.6"/><path d="M2.5 20c.4-3.4 2.7-5.5 5.5-5.5s5.1 2.1 5.5 5.5M14.5 20c.3-2.7 2-4.5 4.2-4.5"/></svg>About Us</button>
     </nav>
   </dialog>
@@ -832,7 +868,13 @@
   <div class="hero">
     <h1>Find where your time is needed nearby.</h1>
     <p>Browse 216 real volunteer opportunities across Maryland and online. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal.</p>
-    <p class="disclaimer" id="disclaimer"><strong>Disclaimer:</strong> Groundwork was originally intended for Maryland's 3rd Congressional District (MD-03), but it does include some opportunities outside of this region.</p>
+    <div class="disclaimer" id="disclaimer">
+      <strong>Disclaimer:</strong>
+      <ul>
+        <li>Groundwork was originally intended for Maryland's 3rd Congressional District (MD-03), but it does include some opportunities outside of this region.</li>
+        <li>Volunteering and service-learning requirements may vary by county. <strong>Check your county's requirements or talk to your counselor before committing.</strong></li>
+      </ul>
+    </div>
   </div>
 
   <h2 class="section-title" id="sectionTitle" tabindex="-1">Browse opportunities</h2>
@@ -957,6 +999,56 @@
 
     <h2 class="log-heading">Logged hours</h2>
     <ul class="log-list" id="logList"></ul>
+  </div>
+
+  <div id="faqPanel" hidden>
+    <section class="faq-group" aria-labelledby="faqHours">
+      <h3 class="faq-heading" id="faqHours">Volunteering and service hours</h3>
+        <details class="faq-item" open>
+          <summary>What is volunteerism?</summary>
+          <div class="faq-answer"><p>The Howard County Public School System (HCPSS) explains it this way:</p><blockquote>“Volunteers engage in service for a variety of personal reasons. They do not necessarily link their service to academic studies nor do they receive academic credit for their efforts.”</blockquote><p class="faq-source">Source: <a href="https://www.hcpss.org/academics/service-learning/" target="_blank" rel="noopener noreferrer">HCPSS Service Learning</a></p></div>
+        </details>
+        <details class="faq-item" open>
+          <summary>What are service hours?</summary>
+          <div class="faq-answer"><p>Service hours are the service-learning hours Maryland students need to graduate. HCPSS defines service learning as:</p><blockquote>“Service learning is a teaching method that combines meaningful service to the community with curriculum-based learning. Students improve their academic skills by applying what they learn in school to the real world; they then reflect on their experience to reinforce the link between their service and their learning.”</blockquote><p class="faq-source">Source: <a href="https://www.hcpss.org/academics/service-learning/" target="_blank" rel="noopener noreferrer">HCPSS Service Learning</a></p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What's the difference between the two?</summary>
+          <div class="faq-answer"><p>Volunteering is giving your time for your own reasons. Service learning also has to connect to what you learn in school and include time to reflect on it. HCPSS says the two are not the same, so volunteering doesn't automatically earn service hours.</p><p class="faq-source">Source: <a href="https://www.hcpss.org/academics/service-learning/" target="_blank" rel="noopener noreferrer">HCPSS Service Learning</a></p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Will the opportunities on Groundwork count as service hours?</summary>
+          <div class="faq-answer"><p>Not automatically. Your school decides. In HCPSS high schools, individual projects need to be approved <strong>before</strong> you start, and hours are recorded on the Student Service Validation Form. Talk to your counselor or your school's service-learning contact first. If you go to school in another county, ask your school, since the rules can be different.</p><p class="faq-source">Source: <a href="https://www.hcpss.org/service-learning/core-program/" target="_blank" rel="noopener noreferrer">HCPSS Core Program</a></p></div>
+        </details>
+    </section>
+
+    <section class="faq-group" aria-labelledby="faqSite">
+      <h3 class="faq-heading" id="faqSite">Using Groundwork</h3>
+        <details class="faq-item">
+          <summary>How do I sign up for an opportunity?</summary>
+          <div class="faq-answer"><p>Press <strong>Visit organization website</strong> on its card and sign up with the organization. Groundwork helps you find opportunities, but the organization handles sign-ups, schedules and requirements.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How old do I have to be?</summary>
+          <div class="faq-answer"><p>It depends on the opportunity. Type your age into the <strong>Your age</strong> box to hide ones you're too young for. If a card says to check the age requirement, ask the organization before you sign up.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I volunteer from home?</summary>
+          <div class="faq-answer"><p>Yes. Choose <strong>At home</strong> in the distance dropdown to see virtual opportunities. You don't need a ZIP code for those.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Are the hours I log official?</summary>
+          <div class="faq-answer"><p>No. <strong>My hours</strong> is a personal tracker to help you reach your goal. It's saved only in the browser you're using, and nothing is sent to your school. Clearing your browser data erases it, so keep any official forms too.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Is everything in my area?</summary>
+          <div class="faq-answer"><p>Groundwork was originally intended for Maryland's 3rd Congressional District (MD-03), but it includes some opportunities outside of it. Enter your ZIP code to see the closest ones first.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>I have another question. Who do I ask?</summary>
+          <div class="faq-answer"><p>Message us on Instagram at <a href="https://www.instagram.com/groundwork.volunteering/" target="_blank" rel="noopener noreferrer">@groundwork.volunteering</a>. For questions about a specific opportunity, contact the organization.</p></div>
+        </details>
+    </section>
   </div>
 
   <div id="aboutPanel" hidden>
@@ -1431,7 +1523,7 @@
     hoursGoal: loadGoal(),
     editingGoal: false,
     ai: null, // { query, order: [ids], reasons: {id: why} } from the last "Ask AI" for this exact query
-    tab: "browse" // "browse" | "favorites" | "progress" | "about"
+    tab: "browse" // "browse" | "favorites" | "progress" | "faq" | "about"
   };
 
   function clearAllFavorites() {
@@ -1481,6 +1573,8 @@
   var tabFavorites = document.getElementById("tabFavorites");
   var favCountBadge = document.getElementById("favCountBadge");
   var tabProgress = document.getElementById("tabProgress");
+  var tabFaq = document.getElementById("tabFaq");
+  var faqPanel = document.getElementById("faqPanel");
   var tabAbout = document.getElementById("tabAbout");
   var aboutPanel = document.getElementById("aboutPanel");
 
@@ -1601,8 +1695,8 @@
   var sideMenu = document.getElementById("sideMenu");
   var sectionTitle = document.getElementById("sectionTitle");
   var feedbackCard = document.getElementById("feedbackCard");
-  var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, about: tabAbout };
-  var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours" };
+  var NAV_BUTTONS = { browse: tabBrowse, favorites: tabFavorites, progress: tabProgress, faq: tabFaq, about: tabAbout };
+  var SECTION_TITLES = { browse: "Browse opportunities", favorites: "My favorites", progress: "My hours", faq: "FAQs" };
   document.getElementById("menuBtn").addEventListener("click", function () { sideMenu.showModal(); });
   document.getElementById("menuClose").addEventListener("click", function () { sideMenu.close(); });
   // A click on the dimmed page lands on the dialog itself, outside its box.
@@ -1630,6 +1724,7 @@
     browsePanel.hidden = tab !== "browse";
     favoritesPanel.hidden = tab !== "favorites";
     progressPanel.hidden = tab !== "progress";
+    faqPanel.hidden = tab !== "faq";
     aboutPanel.hidden = tab !== "about";
     // One survey card, shared by every section: top of About Us, bottom of the others.
     if (tab === "about") aboutPanel.prepend(feedbackCard); else aboutPanel.after(feedbackCard);
@@ -2523,8 +2618,9 @@
     }
   }
 
-  // A link ending in #hours or #about opens that tab directly.
+  // A link ending in #hours, #faq or #about opens that section directly.
   if (location.hash === "#hours") setTab("progress");
+  else if (location.hash === "#faq") setTab("faq");
   else if (location.hash === "#about") setTab("about");
   else render();
 })();
