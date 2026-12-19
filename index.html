@@ -565,6 +565,23 @@
   .about-card p { margin: 0 0 1rem; font-size: 1.04rem; line-height: 1.7; color: var(--ink-soft); }
   .about-card .about-slogan { margin: 1.4rem 0 0; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
   @media (max-width: 640px) { .about-card { padding: 1.25rem 1.2rem; } }
+  /* Goal reminder shown on every section except My hours, which has the full tracker. */
+  .goal-strip {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.6rem 1rem;
+    width: 100%; max-width: 46rem; margin: 1.1rem 0 0; padding: 0.85rem 1.1rem;
+    background: var(--surface); color: var(--ink); text-align: left; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 18px var(--card-shadow);
+    font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.98rem;
+  }
+  .goal-strip[hidden] { display: none; }
+  .goal-strip:hover { border-color: var(--gold); }
+  .goal-strip:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+  .goal-strip-count { font-weight: 700; font-size: 0.88rem; color: var(--gold-ink); white-space: nowrap; }
+  .goal-strip-track { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .goal-strip-track[hidden] { display: none; }
+  .goal-strip-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--gold-ink)); }
+  .goal-strip-fill.done { background: linear-gradient(90deg, #22b394, #0e8f76); }
+
   .hero .disclaimer {
     margin: 1.1rem 0 0; max-width: 46rem; padding: 0.85rem 1.1rem;
     background: var(--gold-soft); border: 1px solid var(--gold-soft-border); border-radius: 12px;
@@ -868,6 +885,11 @@
   <div class="hero">
     <h1>Find where your time is needed nearby.</h1>
     <p>Browse 216 real volunteer opportunities across Maryland and online. Search by ZIP&nbsp;code, interest or schedule, then track your hours toward your own goal.</p>
+    <button class="goal-strip" id="goalStrip" type="button">
+      <span class="goal-strip-text" id="goalStripText"></span>
+      <span class="goal-strip-count" id="goalStripCount"></span>
+      <span class="goal-strip-track" id="goalStripTrack" aria-hidden="true"><span class="goal-strip-fill" id="goalStripFill"></span></span>
+    </button>
     <div class="disclaimer" id="disclaimer">
       <strong>Disclaimer:</strong>
       <ul>
@@ -2120,6 +2142,7 @@
     var goal = state.hoursGoal;
 
     hoursBadge.textContent = goal ? fmtHours(total) + " / " + fmtHours(goal) : fmtHours(total) + (total === 1 ? " hr" : " hrs");
+    renderGoalStrip(total, goal);
     if (state.tab !== "progress") return;
 
     goalForm.hidden = !!goal && !state.editingGoal;
@@ -2128,6 +2151,28 @@
     hoursCard.hidden = !goal;
     if (goal) renderGoalProgress(total, goal);
     renderHoursLog();
+  }
+
+  // "28 more hours to reach your goal" on every section; clicking it opens My hours.
+  var goalStrip = document.getElementById("goalStrip");
+  goalStrip.addEventListener("click", function () {
+    setTab("progress");
+    sectionTitle.focus();
+    if (!state.hoursGoal) goalInput.focus();
+  });
+  function renderGoalStrip(total, goal) {
+    goalStrip.hidden = state.tab === "progress";
+    var left = goal ? Math.round(Math.max(0, goal - total) * 100) / 100 : 0;
+    document.getElementById("goalStripText").innerHTML = !goal
+      ? "<strong>Set a goal</strong> to see how close you are."
+      : left === 0
+        ? "<strong>You reached your goal!</strong>"
+        : "<strong>" + fmtHours(left) + " more " + (left === 1 ? "hour" : "hours") + "</strong> to reach your goal";
+    document.getElementById("goalStripCount").textContent = goal ? fmtHours(total) + " / " + fmtHours(goal) + " hrs" : "Start →";
+    document.getElementById("goalStripTrack").hidden = !goal;
+    var fill = document.getElementById("goalStripFill");
+    fill.style.width = (goal ? Math.min(100, (total / goal) * 100) : 0) + "%";
+    fill.classList.toggle("done", !!goal && left === 0);
   }
 
   function renderGoalProgress(total, goal) {
